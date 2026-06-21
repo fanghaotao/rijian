@@ -66,6 +66,46 @@ test('uploadMediaFiles uses a draft record folder before the backend record exis
   );
 });
 
+test('uploadMediaFiles shows one loading state for a slow multi-file upload', async () => {
+  const uploads = [];
+  const loadingEvents = [];
+  const wxApi = {
+    cloud: {
+      uploadFile(options) {
+        uploads.push(options);
+        return new Promise((resolve) => {
+          setTimeout(() => resolve({ fileID: `cloud://${options.cloudPath}` }), 190);
+        });
+      },
+    },
+    hideLoading() {
+      loadingEvents.push('hide');
+    },
+    showLoading(options) {
+      loadingEvents.push(options.title);
+    },
+  };
+  const { uploadMediaFiles } = require('../miniprogram/utils/cloud-media');
+
+  await uploadMediaFiles(
+    wxApi,
+    [
+      { tempFilePath: '/tmp/one.jpg' },
+      { tempFilePath: '/tmp/two.jpg' },
+    ],
+    {
+      date: '2026-06-21',
+      recordId: 'record-1',
+      spaceId: 'space-1',
+      timestamp: 1780000000000,
+    },
+  );
+  await new Promise((resolve) => setTimeout(resolve, 290));
+
+  assert.equal(uploads.length, 2);
+  assert.deepEqual(loadingEvents, ['上传中', 'hide']);
+});
+
 test('uploadMediaFiles requires wx.cloud.uploadFile and a temp file path', async () => {
   const { uploadMediaFiles } = require('../miniprogram/utils/cloud-media');
 

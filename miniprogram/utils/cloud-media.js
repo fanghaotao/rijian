@@ -1,3 +1,5 @@
+const { getRequestLoading } = require('./request-loading');
+
 function createMediaError(code, message) {
   const error = new Error(message);
   error.code = code;
@@ -43,24 +45,32 @@ async function uploadMediaFiles(wxApi, files, options) {
 
   const uploadOptions = options || {};
   const mediaFiles = files || [];
-  const uploaded = [];
-  for (let index = 0; index < mediaFiles.length; index += 1) {
-    const file = mediaFiles[index];
+  for (const file of mediaFiles) {
     if (!file || !file.tempFilePath) {
       throw createMediaError('MEDIA_TEMP_FILE_REQUIRED', 'media tempFilePath is required');
     }
-
-    const result = await wxApi.cloud.uploadFile({
-      cloudPath: createCloudPath(file, index, uploadOptions),
-      filePath: file.tempFilePath,
-    });
-    uploaded.push({
-      fileID: result.fileID,
-      type: file.type || 'image',
-    });
   }
-
-  return uploaded;
+  if (!mediaFiles.length) {
+    return [];
+  }
+  const endLoading = getRequestLoading(wxApi).start({ title: '上传中' });
+  const uploaded = [];
+  try {
+    for (let index = 0; index < mediaFiles.length; index += 1) {
+      const file = mediaFiles[index];
+      const result = await wxApi.cloud.uploadFile({
+        cloudPath: createCloudPath(file, index, uploadOptions),
+        filePath: file.tempFilePath,
+      });
+      uploaded.push({
+        fileID: result.fileID,
+        type: file.type || 'image',
+      });
+    }
+    return uploaded;
+  } finally {
+    endLoading();
+  }
 }
 
 module.exports = {

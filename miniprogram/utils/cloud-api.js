@@ -1,6 +1,7 @@
 const CLOUD_ERROR_MESSAGES = {
   UNKNOWN_ACTION: '云函数版本较旧，请重新部署 api 后再试',
 };
+const { getRequestLoading } = require('./request-loading');
 
 function createCloudError(error) {
   const code = (error && error.code) || 'CLOUD_FUNCTION_FAILED';
@@ -37,24 +38,33 @@ function initCloud(wxApi, options) {
 
 function createCloudApi(wxApi, options) {
   const functionName = (options && options.functionName) || 'api';
+  const requestLoading = getRequestLoading(wxApi, {
+    delay: options && options.loadingDelay,
+    minVisible: options && options.loadingMinVisible,
+  });
 
   return {
     async call(action, payload) {
       assertCloudReady(wxApi);
+      const endLoading = requestLoading.start({ title: '加载中' });
 
-      const result = await wxApi.cloud.callFunction({
-        data: {
-          action,
-          payload: payload || {},
-        },
-        name: functionName,
-      });
-      const response = result && result.result;
-      if (!response || response.ok !== true) {
-        throw createCloudError(response && response.error);
+      try {
+        const result = await wxApi.cloud.callFunction({
+          data: {
+            action,
+            payload: payload || {},
+          },
+          name: functionName,
+        });
+        const response = result && result.result;
+        if (!response || response.ok !== true) {
+          throw createCloudError(response && response.error);
+        }
+
+        return response.data;
+      } finally {
+        endLoading();
       }
-
-      return response.data;
     },
   };
 }

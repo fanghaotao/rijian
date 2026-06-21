@@ -2,28 +2,44 @@ const { assert, run, test } = require('./_harness');
 
 test('createCloudApi calls the unified api cloud function and unwraps successful data', async () => {
   const calls = [];
+  const loadingEvents = [];
   const wxApi = {
     cloud: {
       callFunction(options) {
         calls.push(options);
-        return Promise.resolve({
-          result: {
-            data: {
-              todayState: { status: 'accepted' },
-            },
-            error: null,
-            ok: true,
-          },
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve({
+              result: {
+                data: {
+                  todayState: { status: 'accepted' },
+                },
+                error: null,
+                ok: true,
+              },
+            });
+          }, 5);
         });
       },
     },
+    hideLoading() {
+      loadingEvents.push('hide');
+    },
+    showLoading(options) {
+      loadingEvents.push(options);
+    },
   };
   const { createCloudApi } = require('../miniprogram/utils/cloud-api');
-  const api = createCloudApi(wxApi);
+  const api = createCloudApi(wxApi, {
+    loadingDelay: 0,
+    loadingMinVisible: 0,
+  });
 
-  const data = await api.call('today.accept', {
+  const dataPromise = api.call('today.accept', {
     spaceId: 'space-1',
   });
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  const data = await dataPromise;
 
   assert.deepEqual(data, {
     todayState: { status: 'accepted' },
@@ -37,6 +53,13 @@ test('createCloudApi calls the unified api cloud function and unwraps successful
     },
     name: 'api',
   });
+  assert.deepEqual(loadingEvents, [
+    {
+      mask: true,
+      title: '加载中',
+    },
+    'hide',
+  ]);
 });
 
 test('createCloudApi throws cloud function business errors with code and message', async () => {
@@ -68,6 +91,45 @@ test('createCloudApi throws cloud function business errors with code and message
 
   assert.equal(error.code, 'NOT_MEMBER');
   assert.equal(error.message, '你不在这个小空间里');
+});
+
+test('createCloudApi always closes loading after a slow failed request', async () => {
+  const loadingEvents = [];
+  const wxApi = {
+    cloud: {
+      callFunction() {
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve({
+              result: {
+                data: null,
+                error: {
+                  code: 'SPACE_CLOSED',
+                  message: '这个小空间已经关闭',
+                },
+                ok: false,
+              },
+            });
+          }, 5);
+        });
+      },
+    },
+    hideLoading() {
+      loadingEvents.push('hide');
+    },
+    showLoading() {
+      loadingEvents.push('show');
+    },
+  };
+  const { createCloudApi } = require('../miniprogram/utils/cloud-api');
+  const api = createCloudApi(wxApi, {
+    loadingDelay: 0,
+    loadingMinVisible: 0,
+  });
+
+  await assert.rejects(() => api.call('record.list', { spaceId: 'space-1' }));
+
+  assert.deepEqual(loadingEvents, ['show', 'hide']);
 });
 
 test('createCloudApi replaces an old cloud function UNKNOWN_ACTION message with a clear deployment hint', async () => {
