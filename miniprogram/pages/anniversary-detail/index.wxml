@@ -1,7 +1,7 @@
 <view class="page-shell" wx:if="{{anniversary}}">
   <page-nav title="纪念日" />
 
-  <view class="anniversary-hero">
+  <view class="anniversary-hero" bindtap="handlePreviewCover">
     <image
       wx:if="{{anniversary.coverPreviewUrl}}"
       class="anniversary-hero__cover"
@@ -26,6 +26,7 @@
           <view class="anniversary-hero__label">距离下一次</view>
         </view>
       </view>
+      <view wx:if="{{anniversary.coverPreviewUrl}}" class="anniversary-hero__preview-hint">下拉或轻点查看完整封面</view>
     </view>
   </view>
 
@@ -42,19 +43,17 @@
         <view class="detail-section__title">今年想怎么过</view>
         <view class="detail-section__hint">先放进愿望池，临近时再一起决定。</view>
       </view>
-      <button class="detail-section__link" bindtap="handlePlan">写个计划</button>
+      <button class="detail-section__link" bindtap="handlePlan">{{currentPlan ? '查看计划' : '写个计划'}}</button>
     </view>
-    <view wx:if="{{plans.length}}" class="plan-list">
+    <view wx:if="{{currentPlan}}" class="plan-list">
       <view
-        wx:for="{{plans}}"
-        wx:key="id"
         class="plan-item surface-card"
-        data-id="{{item.id}}"
+        data-id="{{currentPlan.id}}"
         bindtap="handleOpenPlan"
       >
-        <view class="plan-item__year">{{item.anniversaryYear || '今年'}}</view>
-        <view class="plan-item__title">{{item.title}}</view>
-        <view class="plan-item__state">{{item.status === 'done' ? '已经实现' : '还在期待'}}</view>
+        <view class="plan-item__year">{{currentPlan.anniversaryYear || planYear || '今年'}}</view>
+        <view class="plan-item__title">{{currentPlan.title}}</view>
+        <view class="plan-item__state">{{currentPlan.status === 'done' ? '已经实现' : currentPlan.status === 'paused' ? '暂时搁置' : '还在期待'}}</view>
       </view>
     </view>
     <view wx:else class="detail-empty surface-card" bindtap="handlePlan">今年还没有计划，留一个轻轻的期待 ›</view>
@@ -64,27 +63,25 @@
     <view class="detail-section__head">
       <view>
         <view class="detail-section__title">历年的这一天</view>
-        <view class="detail-section__hint">每一年都可以留下新的照片、心情和一句话。</view>
+        <view class="detail-section__hint">先看最近一年，完整回忆留在历年列表里。</view>
       </view>
-      <button class="detail-section__link" bindtap="handleStartMemory">{{anniversary.isToday ? '今天记录' : '补记回忆'}}</button>
+      <button class="detail-section__link" bindtap="handleOpenMemories">回顾回忆</button>
     </view>
-    <view wx:if="{{anniversary.memories.length}}" class="memory-list">
+    <view wx:if="{{latestMemory}}" class="memory-list">
       <view
-        wx:for="{{anniversary.memories}}"
-        wx:key="id"
         class="memory-item paper-card"
-        data-id="{{item.id}}"
+        data-id="{{latestMemory.id}}"
         bindtap="handleOpenMemory"
       >
-        <view class="memory-item__year">{{item.displayYear}}</view>
+        <view class="memory-item__year">{{latestMemory.displayYear}}</view>
         <view class="memory-item__body">
-          <view class="memory-item__title">{{item.title}}</view>
-          <view class="memory-item__meta">{{item.date}} · {{item.media.length}} 张图片</view>
+          <view class="memory-item__title">{{latestMemory.title}}</view>
+          <view class="memory-item__meta">{{latestMemory.date}} · {{latestMemory.media.length}} 张图片</view>
         </view>
         <view class="memory-item__arrow">›</view>
       </view>
     </view>
-    <view wx:else class="detail-empty surface-card" bindtap="handleStartMemory">还没有留下这一年的回忆，从一句话开始就好 ›</view>
+    <view wx:else class="detail-empty surface-card" bindtap="handleOpenMemories">还没有历年回忆，去留下第一段 ›</view>
   </view>
 
   <view class="detail-actions">

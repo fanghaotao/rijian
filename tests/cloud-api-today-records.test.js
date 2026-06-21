@@ -250,6 +250,46 @@ test('record.list archives unanswered records from an earlier business day', asy
   assert.equal(records.data.records[0].status, 'archived');
 });
 
+test('historical anniversary memories keep their selected year without being immediately archived', async () => {
+  const db = createMemoryDataAdapter();
+  const spaceId = await createActiveSpace(db);
+  const anniversary = await call(db, 'openid-a', 'anniversary.upsert', {
+    dateText: '2024-02-29',
+    spaceId,
+    title: '第一次旅行',
+    type: 'annual',
+  });
+  const started = await call(db, 'openid-a', 'today.startFromAnniversary', {
+    anniversaryId: anniversary.data.anniversary._id,
+    anniversaryYear: '2025',
+    date: '2026-06-21',
+    spaceId,
+  });
+  const submitted = await call(db, 'openid-a', 'today.submit', {
+    dailyAction: started.data.todayState.dailyAction,
+    date: '2026-06-21',
+    note: '补上那一年没有写下的话。',
+    spaceId,
+  });
+
+  assert.equal(submitted.data.record.anniversaryYear, '2025');
+  assert.equal(submitted.data.record.date, '2025-02-28');
+  assert.equal(submitted.data.record.activityDate, '2026-06-21');
+
+  const records = await call(db, 'openid-b', 'record.list', {
+    date: '2026-06-21',
+    spaceId,
+  });
+  assert.equal(records.data.records[0].status, 'pending_partner');
+
+  const responded = await call(db, 'openid-b', 'today.respond', {
+    recordId: submitted.data.record._id,
+    responseType: 'seen',
+    spaceId,
+  });
+  assert.equal(responded.data.todayState.date, '2026-06-21');
+});
+
 test('today.submit cannot replace an unfinished today action', async () => {
   const db = createMemoryDataAdapter();
   const spaceId = await createActiveSpace(db);

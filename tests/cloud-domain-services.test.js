@@ -160,7 +160,10 @@ test('wish and space services automatically include the current space id', async
 });
 
 test('anniversary service exposes wall detail featured and archive operations', async () => {
-  const { createAnniversaryService } = require('../miniprogram/utils/anniversary-service');
+  const {
+    createAnniversaryService,
+    findAnniversaryPlan,
+  } = require('../miniprogram/utils/anniversary-service');
   const app = createApp({
     archiveAnniversary: { anniversary: { _id: 'anniversary-1', isArchived: true } },
     getAnniversary: {
@@ -194,6 +197,16 @@ test('anniversary service exposes wall detail featured and archive operations', 
   assert.equal(detail.anniversary.coverPreviewUrl, 'cloud://cover');
   assert.equal(detail.anniversary.memories[0].id, 'record-1');
   assert.equal(detail.plans[0].id, 'wish-1');
+  assert.equal(
+    findAnniversaryPlan(
+      [
+        { id: 'done-plan', anniversaryYear: '2026', status: 'done' },
+        { id: 'paused-plan', anniversaryYear: '2025', status: 'paused' },
+      ],
+      '2026',
+    ).id,
+    'done-plan',
+  );
   assert.deepEqual(
     app.calls.map((call) => call.method),
     [
@@ -458,11 +471,15 @@ test('today service starts an anniversary memory action', async () => {
     },
   });
 
-  const result = await createTodayService(app, {}).startFromAnniversary('anniversary-1');
+  const result = await createTodayService(app, {}).startFromAnniversary(
+    'anniversary-1',
+    { anniversaryYear: '2025' },
+  );
 
   assert.equal(result.todayState.dailyAction.anniversaryId, 'anniversary-1');
   assert.equal(app.calls[0].method, 'startTodayFromAnniversary');
   assert.equal(app.calls[0].payload.spaceId, 'space-1');
+  assert.equal(app.calls[0].payload.anniversaryYear, '2025');
 });
 
 test('today service chooses and changes recommendations within the current space mode', async () => {

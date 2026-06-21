@@ -1,6 +1,7 @@
 const { assert, run, test } = require('./_harness');
 const {
   decorateAnniversary,
+  getOccurrenceDateText,
   selectHomeAnniversary,
   sortAnniversaries,
 } = require('../cloudfunctions/api/modules/anniversary-rules');
@@ -75,6 +76,11 @@ test('February 29 anniversaries use the last valid day in non-leap years', () =>
 
   assert.equal(anniversary.nextDateText, '2025-02-28');
   assert.equal(anniversary.daysUntilNext, 1);
+});
+
+test('historical anniversary occurrence uses the selected year and leap-day fallback', () => {
+  assert.equal(getOccurrenceDateText('2024-06-19', 2025), '2025-06-19');
+  assert.equal(getOccurrenceDateText('2024-02-29', 2025), '2025-02-28');
 });
 
 run();

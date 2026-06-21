@@ -21,6 +21,7 @@
     "pages/us/index",
     "pages/anniversaries/index",
     "pages/anniversary-detail/index",
+    "pages/anniversary-memories/index",
     "pages/important-day-edit/index",
     "pages/reminder-settings/index",
     "pages/privacy-data/index",

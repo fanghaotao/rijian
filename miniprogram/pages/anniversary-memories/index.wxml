@@ -1,0 +1,58 @@
+<view class="page-shell memories-page" wx:if="{{anniversary}}">
+  <page-nav title="历年回忆" />
+  <view class="page-header">
+    <view class="page-title">历年的这一天</view>
+    <view class="page-subtitle">{{anniversary.title}} · 每一年留下的照片、心情和一句话。</view>
+  </view>
+
+  <view wx:if="{{yearGroups.length}}" class="memory-groups">
+    <view wx:for="{{yearGroups}}" wx:key="year" class="memory-group">
+      <view class="memory-group__year">{{item.year}}</view>
+      <view class="memory-group__records">
+        <view
+          wx:for="{{item.records}}"
+          wx:for-item="memory"
+          wx:key="id"
+          class="memory-card paper-card"
+          data-id="{{memory.id}}"
+          bindtap="handleOpenMemory"
+        >
+          <view class="memory-card__body">
+            <view class="memory-card__title">{{memory.title}}</view>
+            <view class="memory-card__meta">{{memory.date}} · {{memory.media.length}} 张图片</view>
+          </view>
+          <view class="memory-card__state">{{memory.status === 'pending_me' ? '待我回应' : memory.status === 'pending_partner' ? '待回应' : memory.status === 'completed_together' ? '共同完成' : '已留下'}}</view>
+          <view class="memory-card__arrow">›</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:else class="memory-empty note-card">
+    <image class="memory-empty__image" src="/assets/empty-timeline.png" mode="aspectFit" />
+    <view class="memory-empty__title">这一天还没有留下回忆</view>
+    <view class="memory-empty__text">可以从某一年开始，补上一张照片或一句当时想说的话。</view>
+  </view>
+
+  <view class="memory-add surface-card">
+    <view>
+      <view class="memory-add__title">补记哪一年</view>
+      <view class="memory-add__hint">记录会回到对应年份，同时保留今天的互动状态。</view>
+    </view>
+    <picker
+      mode="selector"
+      range="{{yearOptions}}"
+      value="{{yearIndex}}"
+      bindchange="handleYearChange"
+    >
+      <view class="memory-add__picker">{{selectedYear}} 年 ›</view>
+    </picker>
+    <action-button
+      text="补充回忆"
+      variant="primary"
+      loading="{{loading}}"
+      disabled="{{loading}}"
+      bind:actiontap="handleStartMemory"
+    />
+  </view>
+</view>

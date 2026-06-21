@@ -11,7 +11,12 @@
       <view class="anniversary-card__eyebrow">
         {{anniversary.isToday ? '今天值得认真记住' : anniversary.isUpcomingWithin7Days ? '快到纪念日了' : anniversary.isFeatured ? '首页纪念日' : anniversary.categoryLabel}}
       </view>
-      <view wx:if="{{anniversary.isFeatured}}" class="anniversary-card__pin">已置顶</view>
+      <button
+        wx:if="{{showFeaturedAction}}"
+        class="anniversary-card__pin anniversary-card__pin--action"
+        catchtap="handleFeatured"
+      >{{anniversary.isFeatured ? '取消置顶' : '置顶'}}</button>
+      <view wx:elif="{{anniversary.isFeatured}}" class="anniversary-card__pin">已置顶</view>
     </view>
     <view class="anniversary-card__title">{{anniversary.title}}</view>
     <view class="anniversary-card__metrics">

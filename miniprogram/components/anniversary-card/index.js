@@ -8,6 +8,10 @@ Component({
       type: Boolean,
       value: false,
     },
+    showFeaturedAction: {
+      type: Boolean,
+      value: false,
+    },
   },
 
   methods: {
@@ -17,6 +21,10 @@ Component({
 
     handleStart() {
       this.triggerEvent('start', { anniversary: this.properties.anniversary });
+    },
+
+    handleFeatured() {
+      this.triggerEvent('featured', { anniversary: this.properties.anniversary });
     },
   },
 });

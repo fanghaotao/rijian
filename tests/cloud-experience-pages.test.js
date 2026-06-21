@@ -19,6 +19,7 @@ const pages = [
   'pages/us/index.js',
   'pages/anniversaries/index.js',
   'pages/anniversary-detail/index.js',
+  'pages/anniversary-memories/index.js',
   'pages/important-day-edit/index.js',
   'pages/reminder-settings/index.js',
   'pages/close-space/index.js',
@@ -128,6 +129,7 @@ test('wish timeline and space pages use their domain services', () => {
   for (const page of [
     'pages/anniversaries/index.js',
     'pages/anniversary-detail/index.js',
+    'pages/anniversary-memories/index.js',
     'pages/important-day-edit/index.js',
   ]) {
     assert.equal(read(page).includes('anniversaryService'), true, `${page} should use anniversaryService`);
@@ -139,6 +141,9 @@ test('anniversary system exposes wall detail home card cover and ritual links', 
   const wall = read('pages/anniversaries/index.wxml');
   const detail = read('pages/anniversary-detail/index.wxml');
   const detailScript = read('pages/anniversary-detail/index.js');
+  const memories = read('pages/anniversary-memories/index.wxml');
+  const memoriesScript = read('pages/anniversary-memories/index.js');
+  const anniversaryCard = read('components/anniversary-card/index.wxml');
   const editor = read('pages/important-day-edit/index.wxml');
   const today = read('pages/today/index.wxml');
   const us = read('pages/us/index.wxml');
@@ -146,16 +151,27 @@ test('anniversary system exposes wall detail home card cover and ritual links', 
 
   assert.equal(app.pages.includes('pages/anniversaries/index'), true);
   assert.equal(app.pages.includes('pages/anniversary-detail/index'), true);
+  assert.equal(app.pages.includes('pages/anniversary-memories/index'), true);
   assert.equal(wall.includes('我们的纪念墙'), true);
   assert.equal(wall.includes('anniversary-card'), true);
+  assert.equal(wall.includes('bind:featured="handleFeatured"'), true);
+  assert.equal(anniversaryCard.includes('handleFeatured'), true);
   assert.equal(wall.includes('anniversary-fab'), true);
   assert.equal(wall.includes('/assets/icon-plus-white.png'), true);
   assert.equal(wall.includes('anniversary-header__add'), false);
   assert.equal(detail.includes('为什么值得记住'), true);
   assert.equal(detail.includes('今年想怎么过'), true);
   assert.equal(detail.includes('历年的这一天'), true);
+  assert.equal(detail.includes('latestMemory'), true);
+  assert.equal(detail.includes('回顾回忆'), true);
+  assert.equal(detailScript.includes('currentPlan'), true);
+  assert.equal(detailScript.includes('/pages/wish-detail/index?id='), true);
   assert.equal(detailScript.includes('/pages/add-wish/index?anniversaryId='), true);
-  assert.equal(detailScript.includes('startFromAnniversary'), true);
+  assert.equal(detailScript.includes('/pages/anniversary-memories/index?id='), true);
+  assert.equal(detailScript.includes('onPullDownRefresh'), true);
+  assert.equal(memories.includes('补充回忆'), true);
+  assert.equal(memories.includes('补记哪一年'), true);
+  assert.equal(memoriesScript.includes('startFromAnniversary'), true);
   assert.equal(read('pages/wish-detail/index.wxml').includes('回到纪念日'), true);
   assert.equal(editor.includes('设置纪念日背景'), true);
   assert.equal(editor.includes('累计相伴'), true);

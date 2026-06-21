@@ -1,0 +1,111 @@
+.memories-page {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 72rpx);
+}
+
+.memory-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 38rpx;
+}
+
+.memory-group__year {
+  margin-bottom: 16rpx;
+  color: #b05f54;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+}
+
+.memory-group__records {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+}
+
+.memory-card {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 26rpx;
+}
+
+.memory-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.memory-card__title {
+  overflow: hidden;
+  color: #2b2a28;
+  font-size: 28rpx;
+  font-weight: 500;
+  line-height: 42rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memory-card__meta,
+.memory-add__hint {
+  margin-top: 6rpx;
+  color: #91877e;
+  font-size: 23rpx;
+  line-height: 36rpx;
+}
+
+.memory-card__state {
+  flex: none;
+  color: #ad6a5d;
+  font-size: 22rpx;
+  line-height: 34rpx;
+}
+
+.memory-card__arrow {
+  color: #a59b92;
+  font-size: 34rpx;
+}
+
+.memory-empty {
+  padding: 34rpx 30rpx;
+  text-align: center;
+}
+
+.memory-empty__image {
+  width: 230rpx;
+  height: 210rpx;
+}
+
+.memory-empty__title {
+  color: #2b2a28;
+  font-size: 31rpx;
+  font-weight: 600;
+  line-height: 46rpx;
+}
+
+.memory-empty__text {
+  margin-top: 10rpx;
+  color: #68635d;
+  font-size: 26rpx;
+  line-height: 42rpx;
+}
+
+.memory-add {
+  margin-top: 42rpx;
+  padding: 28rpx;
+}
+
+.memory-add__title {
+  color: #2b2a28;
+  font-size: 29rpx;
+  font-weight: 600;
+  line-height: 42rpx;
+}
+
+.memory-add__picker {
+  margin: 22rpx 0;
+  padding: 20rpx 22rpx;
+  border-radius: 14rpx;
+  background: #fff6ee;
+  color: #9e574e;
+  font-size: 27rpx;
+  line-height: 40rpx;
+}

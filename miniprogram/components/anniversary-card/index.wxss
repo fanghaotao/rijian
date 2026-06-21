@@ -61,8 +61,24 @@
   padding: 6rpx 14rpx;
   border-radius: 999rpx;
   background: rgba(255, 255, 255, 0.2);
+  color: inherit;
   font-size: 21rpx;
   line-height: 30rpx;
+}
+
+.anniversary-card__pin--action {
+  flex: none;
+  margin: 0;
+  border: 0;
+}
+
+.anniversary-card__pin--action::after {
+  display: none;
+}
+
+.anniversary-card--plain .anniversary-card__pin--action {
+  background: rgba(176, 95, 84, 0.1);
+  color: #9e574e;
 }
 
 .anniversary-card__title {

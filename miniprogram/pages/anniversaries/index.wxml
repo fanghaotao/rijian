@@ -10,8 +10,10 @@
       wx:for="{{anniversaries}}"
       wx:key="id"
       anniversary="{{item}}"
+      show-featured-action="{{true}}"
       bind:open="handleOpen"
       bind:start="handleStart"
+      bind:featured="handleFeatured"
     />
   </view>
 

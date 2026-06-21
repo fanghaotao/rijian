@@ -144,10 +144,11 @@ function createTodayService(app, wxApi) {
       };
     },
 
-    async startFromAnniversary(anniversaryId) {
+    async startFromAnniversary(anniversaryId, options) {
       const context = requireCloudContext(app);
       const result = await context.store.startTodayFromAnniversary({
         anniversaryId,
+        ...(options || {}),
         spaceId: context.spaceId,
       });
       return {

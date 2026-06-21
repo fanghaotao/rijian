@@ -1,10 +1,13 @@
 const { guardPrivateSpace } = require('../../utils/guards');
+const { findAnniversaryPlan } = require('../../utils/anniversary-service');
 
 Page({
   data: {
     anniversary: null,
+    currentPlan: null,
+    latestMemory: null,
     loading: false,
-    plans: [],
+    planYear: '',
   },
 
   onLoad(query) {
@@ -23,15 +26,43 @@ Page({
     this.setData({ loading: true });
     try {
       const result = await this.anniversaryService.get(this.anniversaryId);
+      const planYear = String(new Date().getFullYear());
+      const currentPlan = findAnniversaryPlan(result.plans, planYear);
       this.setData({
         anniversary: result.anniversary,
-        plans: result.plans,
+        currentPlan,
+        latestMemory: result.anniversary.memories[0] || null,
+        planYear,
       });
     } catch (error) {
       wx.showToast({ icon: 'none', title: error.message || '纪念日没有加载成功' });
     } finally {
       this.setData({ loading: false });
     }
+  },
+
+  onPullDownRefresh() {
+    if (this.previewCover()) {
+      wx.stopPullDownRefresh();
+      return;
+    }
+    this.loadDetail().finally(() => wx.stopPullDownRefresh());
+  },
+
+  previewCover() {
+    const url = this.data.anniversary && this.data.anniversary.coverPreviewUrl;
+    if (!url) {
+      return false;
+    }
+    wx.previewImage({
+      current: url,
+      urls: [url],
+    });
+    return true;
+  },
+
+  handlePreviewCover() {
+    this.previewCover();
   },
 
   handleEdit() {
@@ -61,11 +92,16 @@ Page({
   },
 
   handlePlan() {
+    if (this.data.currentPlan) {
+      wx.navigateTo({
+        url: `/pages/wish-detail/index?id=${this.data.currentPlan.id}`,
+      });
+      return;
+    }
     const anniversary = this.data.anniversary;
     const title = encodeURIComponent(`庆祝${anniversary.title}`);
-    const year = String(anniversary.nextDateText || '').slice(0, 4);
     wx.navigateTo({
-      url: `/pages/add-wish/index?anniversaryId=${anniversary.id}&anniversaryYear=${year}&title=${title}`,
+      url: `/pages/add-wish/index?anniversaryId=${anniversary.id}&anniversaryYear=${this.data.planYear}&title=${title}`,
     });
   },
 
@@ -79,19 +115,10 @@ Page({
     });
   },
 
-  async handleStartMemory() {
-    if (this.data.loading) {
-      return;
-    }
-    this.setData({ loading: true });
-    try {
-      await getApp().todayService.startFromAnniversary(this.anniversaryId);
-      wx.navigateTo({ url: '/pages/action-complete/index' });
-    } catch (error) {
-      wx.showToast({ icon: 'none', title: error.message || '先完成今天的小行动' });
-    } finally {
-      this.setData({ loading: false });
-    }
+  handleOpenMemories() {
+    wx.navigateTo({
+      url: `/pages/anniversary-memories/index?id=${this.anniversaryId}`,
+    });
   },
 
   handleArchive() {

@@ -48,4 +48,28 @@ Page({
       this.setData({ loading: false });
     }
   },
+
+  async handleFeatured(event) {
+    const anniversary = event.detail.anniversary;
+    if (!anniversary || this.data.loading) {
+      return;
+    }
+    this.setData({ loading: true });
+    try {
+      await this.anniversaryService.setFeatured(
+        anniversary.id,
+        !anniversary.isFeatured,
+      );
+      const result = await this.anniversaryService.list();
+      this.setData({ anniversaries: result.anniversaries });
+      wx.showToast({
+        icon: 'none',
+        title: anniversary.isFeatured ? '已经取消置顶' : '已经置顶',
+      });
+    } catch (error) {
+      wx.showToast({ icon: 'none', title: error.message || '置顶状态没有更新成功' });
+    } finally {
+      this.setData({ loading: false });
+    }
+  },
 });

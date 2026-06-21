@@ -49,6 +49,15 @@ function createOccurrence(origin, year) {
   return occurrence;
 }
 
+function getOccurrenceDateText(dateText, year) {
+  const origin = parseDateText(dateText);
+  const targetYear = Number(year);
+  if (!origin || !Number.isInteger(targetYear)) {
+    return '';
+  }
+  return formatDateText(createOccurrence(origin, targetYear));
+}
+
 function getNextOccurrence(origin, today, type) {
   if (type === 'one_time') {
     return origin;
@@ -179,6 +188,7 @@ module.exports = {
   ANNIVERSARY_TYPES,
   CATEGORY_LABELS,
   decorateAnniversary,
+  getOccurrenceDateText,
   isDateText,
   selectHomeAnniversary,
   sortAnniversaries,

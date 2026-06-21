@@ -41,6 +41,7 @@ test('app.json declares the P0 core pages and four product tabs', () => {
     'pages/us/index',
     'pages/anniversaries/index',
     'pages/anniversary-detail/index',
+    'pages/anniversary-memories/index',
     'pages/important-day-edit/index',
     'pages/reminder-settings/index',
     'pages/privacy-data/index',
@@ -108,6 +109,10 @@ test('core reusable components exist as WeChat component units', () => {
 
 test('custom action page is a complete mini program page', () => {
   expectMiniProgramUnit('pages/custom-action/index');
+});
+
+test('anniversary memories page is a complete mini program page', () => {
+  expectMiniProgramUnit('pages/anniversary-memories/index');
 });
 
 run();

@@ -22,6 +22,16 @@ function normalizeAnniversary(document, openid) {
   };
 }
 
+function findAnniversaryPlan(plans, year) {
+  return (
+    (plans || []).find(
+      (plan) => String(plan.anniversaryYear || '') === String(year || ''),
+    ) ||
+    (plans || []).find((plan) => !plan.anniversaryYear) ||
+    null
+  );
+}
+
 function createAnniversaryService(app, wxApi) {
   return {
     async archive(anniversaryId) {
@@ -90,5 +100,6 @@ function createAnniversaryService(app, wxApi) {
 
 module.exports = {
   createAnniversaryService,
+  findAnniversaryPlan,
   normalizeAnniversary,
 };

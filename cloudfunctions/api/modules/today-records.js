@@ -3,6 +3,7 @@ const { fail, ok } = require('./response');
 const { requireActiveMember } = require('./space-guards');
 const { formatChinaDateTime, getBusinessDateText, now } = require('./time');
 const { safeEnqueueNotification } = require('./notifications');
+const { getOccurrenceDateText } = require('./anniversary-rules');
 
 function createId(prefix) {
   return `${prefix}-${Date.now()}-${Math.random().toString(16).slice(2, 8)}`;
@@ -32,16 +33,24 @@ function createDailyActionFromWish(wish) {
   };
 }
 
-function createDailyActionFromAnniversary(anniversary, date) {
+function createDailyActionFromAnniversary(anniversary, date, anniversaryYear) {
+  const targetYear = String(anniversaryYear || date || '').slice(0, 4);
+  const currentYear = String(date || '').slice(0, 4);
+  const isHistorical = targetYear !== currentYear;
   return {
     anniversaryId: anniversary._id,
-    anniversaryYear: String(date || '').slice(0, 4),
+    anniversaryYear: targetYear,
     category: anniversary.category || 'relationship',
-    hint: `不用准备得很盛大，为「${anniversary.title}」留下一张照片或一句话就好。`,
-    id: `anniversary-action-${anniversary._id}-${String(date || '').slice(0, 4)}`,
+    hint: isHistorical
+      ? `回到 ${targetYear} 年，为「${anniversary.title}」补上一张照片或一句话。`
+      : `不用准备得很盛大，为「${anniversary.title}」留下一张照片或一句话就好。`,
+    id: `anniversary-action-${anniversary._id}-${targetYear}`,
+    memoryDate: getOccurrenceDateText(anniversary.dateText, Number(targetYear)),
     source: 'anniversary',
     tags: ['来自纪念日', anniversary.title],
-    title: `为「${anniversary.title}」留下今年的纪念`,
+    title: isHistorical
+      ? `补上「${anniversary.title}」${targetYear} 年的纪念`
+      : `为「${anniversary.title}」留下今年的纪念`,
   };
 }
 
@@ -393,7 +402,22 @@ async function startTodayFromAnniversary(context) {
   ) {
     return fail('ANNIVERSARY_NOT_FOUND', '纪念日不存在');
   }
-  const dailyAction = createDailyActionFromAnniversary(anniversary, date);
+  const requestedYear = String(context.payload.anniversaryYear || '').trim();
+  const originYear = Number(String(anniversary.dateText || '').slice(0, 4));
+  const currentYear = Number(String(date || '').slice(0, 4));
+  if (
+    requestedYear &&
+    (!/^\d{4}$/.test(requestedYear) ||
+      Number(requestedYear) < originYear ||
+      Number(requestedYear) > currentYear)
+  ) {
+    return fail('ANNIVERSARY_YEAR_INVALID', '请选择正确的纪念年份');
+  }
+  const dailyAction = createDailyActionFromAnniversary(
+    anniversary,
+    date,
+    requestedYear || currentYear,
+  );
   const todayState = await setAcceptedToday(context, dailyAction, date);
   return ok({ anniversary, todayState });
 }
@@ -412,6 +436,10 @@ async function submitToday(context) {
   }
 
   const dailyAction = context.payload.dailyAction || {};
+  const recordDate =
+    dailyAction.memoryDate && dailyAction.anniversaryId
+      ? dailyAction.memoryDate
+      : date;
   const validationError = validateDailyAction(dailyAction);
   if (validationError) {
     return validationError;
@@ -419,6 +447,7 @@ async function submitToday(context) {
   const record = await context.db.set(collections.timelineRecords, createId('record'), {
     anniversaryId: dailyAction.anniversaryId || '',
     anniversaryYear: dailyAction.anniversaryYear || '',
+    activityDate: date,
     category: dailyAction.category || '',
     completionType: dailyAction.anniversaryId
       ? 'anniversary_memory'
@@ -427,7 +456,7 @@ async function submitToday(context) {
         : '',
     createdAt: timestamp,
     createdBy: context.openid,
-    date,
+    date: recordDate,
     media: normalizeMedia(context.payload.media, context.openid),
     mood: context.payload.mood || '',
     moods: context.payload.mood
@@ -546,7 +575,8 @@ async function respondToday(context) {
     updatedAt: timestamp,
   });
 
-  const todayState = await context.db.set(collections.todayStates, getTodayStateId(context.payload.spaceId, record.date), {
+  const activityDate = record.activityDate || record.date;
+  const todayState = await context.db.set(collections.todayStates, getTodayStateId(context.payload.spaceId, activityDate), {
     createdAt: timestamp,
     createdBy: record.createdBy,
     dailyAction: {
@@ -557,7 +587,7 @@ async function respondToday(context) {
       title: record.title,
       wishId: record.wishId || '',
     },
-    date: record.date,
+    date: activityDate,
     pendingRecordId: '',
     spaceId: context.payload.spaceId,
     status: 'saved',
@@ -741,7 +771,8 @@ async function listRecords(context) {
   });
   const normalizedRecords = await Promise.all(
     records.map((record) => {
-      if (record.status === 'pending_partner' && String(record.date || '') < currentDate) {
+      const activityDate = record.activityDate || record.date;
+      if (record.status === 'pending_partner' && String(activityDate || '') < currentDate) {
         return context.db.update(collections.timelineRecords, record._id, {
           archivedAt: now(),
           status: 'archived',
