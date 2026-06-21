@@ -1,0 +1,32 @@
+<view class="page-shell anniversary-page">
+  <page-nav title="纪念墙" />
+  <view class="page-header">
+    <view class="page-title">我们的纪念墙</view>
+    <view class="page-subtitle">有些日期不是提醒事项，而是两个人共同拥有的时间坐标。</view>
+  </view>
+
+  <view wx:if="{{anniversaries.length}}" class="anniversary-list">
+    <anniversary-card
+      wx:for="{{anniversaries}}"
+      wx:key="id"
+      anniversary="{{item}}"
+      bind:open="handleOpen"
+      bind:start="handleStart"
+    />
+  </view>
+
+  <view wx:else class="anniversary-empty surface-card">
+    <image class="anniversary-empty__image" src="/assets/empty-important-day.png" mode="aspectFit" />
+    <view class="anniversary-empty__title">先留下第一个纪念日</view>
+    <view class="anniversary-empty__text">在一起、第一次见面、一次重要旅行，都可以成为你们的时间坐标。</view>
+  </view>
+
+  <button
+    class="anniversary-fab"
+    aria-label="添加纪念日"
+    hover-class="anniversary-fab--pressed"
+    bindtap="handleAdd"
+  >
+    <image class="anniversary-fab__icon" src="/assets/icon-plus-white.png" mode="aspectFit" />
+  </button>
+</view>

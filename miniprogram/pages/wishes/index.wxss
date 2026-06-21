@@ -1,0 +1,161 @@
+.wish-actions {
+  display: flex;
+  gap: 16rpx;
+  margin-top: 28rpx;
+}
+
+.weekly-section {
+  padding: 32rpx;
+}
+
+.weekly-section__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.weekly-section__title {
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 46rpx;
+}
+
+.weekly-section__hint {
+  margin-top: 8rpx;
+  color: #7a6a54;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.weekly-section__pick,
+.weekly-item__action {
+  flex-shrink: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  color: #5f7f6a;
+}
+
+.weekly-section__pick {
+  padding: 4rpx 0;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.weekly-section__pick::after,
+.weekly-item__action::after {
+  display: none;
+}
+
+.weekly-list {
+  margin-top: 22rpx;
+  border-top: 2rpx solid #dcead8;
+}
+
+.weekly-item {
+  display: flex;
+  align-items: center;
+  gap: 20rpx;
+  min-height: 112rpx;
+  border-bottom: 2rpx solid #dcead8;
+}
+
+.weekly-item:last-child {
+  border-bottom: 0;
+}
+
+.weekly-item__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.weekly-item__title {
+  overflow: hidden;
+  color: #2b2a28;
+  font-size: 28rpx;
+  line-height: 42rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.weekly-item__meta {
+  margin-top: 4rpx;
+  color: #9a9288;
+  font-size: 22rpx;
+  line-height: 34rpx;
+}
+
+.weekly-item__action {
+  padding: 8rpx 0 8rpx 16rpx;
+  font-size: 24rpx;
+  line-height: 38rpx;
+}
+
+.weekly-empty {
+  margin-top: 22rpx;
+  padding-top: 22rpx;
+  border-top: 2rpx solid #dcead8;
+}
+
+.weekly-empty__title {
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}
+
+.weekly-empty__text {
+  margin-top: 6rpx;
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 38rpx;
+}
+
+.wish-list {
+  padding: 0 32rpx;
+}
+
+.all-set-card {
+  padding: 34rpx 32rpx;
+}
+
+.all-set-card__title {
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 46rpx;
+}
+
+.all-set-card__text {
+  margin-top: 12rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}
+
+.empty-card {
+  padding: 40rpx;
+  text-align: center;
+}
+
+.empty-card__image {
+  display: block;
+  width: 240rpx;
+  height: 240rpx;
+  margin: -8rpx auto 12rpx;
+}
+
+.empty-card__title {
+  color: #2b2a28;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 54rpx;
+}
+
+.empty-card__text {
+  margin: 16rpx 0 32rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 48rpx;
+}

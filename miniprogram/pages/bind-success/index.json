@@ -1,0 +1,5 @@
+{
+  "usingComponents": {
+    "action-button": "../../components/action-button/index"
+  }
+}

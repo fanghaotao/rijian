@@ -1,0 +1,30 @@
+.removed {
+  display: flex;
+  align-items: center;
+}
+
+.removed-card {
+  width: 100%;
+  padding: 48rpx 40rpx;
+}
+
+.removed-card__label {
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.removed-card__title {
+  margin-top: 18rpx;
+  color: #2b2a28;
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 64rpx;
+}
+
+.removed-card__text {
+  margin: 24rpx 0 40rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 50rpx;
+}

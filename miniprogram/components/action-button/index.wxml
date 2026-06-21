@@ -1,0 +1,8 @@
+<button
+  class="action-button action-button--{{variant}} {{block ? 'action-button--block' : ''}}"
+  disabled="{{disabled || loading}}"
+  loading="{{loading}}"
+  bindtap="handleTap"
+>
+  {{text}}
+</button>

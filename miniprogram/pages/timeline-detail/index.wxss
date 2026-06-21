@@ -1,0 +1,277 @@
+.record-detail {
+  padding: 32rpx;
+}
+
+.record-detail__top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+}
+
+.record-detail__title {
+  margin-top: 22rpx;
+  color: #2b2a28;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 52rpx;
+}
+
+.record-detail__section {
+  margin-top: 26rpx;
+  padding-top: 24rpx;
+  border-top: 2rpx solid #eee7de;
+}
+
+.record-detail__label {
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.record-detail__mood {
+  color: #2b2a28;
+  font-size: 30rpx;
+  font-weight: 500;
+  line-height: 44rpx;
+}
+
+.mood-list {
+  margin-top: 10rpx;
+}
+
+.mood-item {
+  display: flex;
+  align-items: center;
+  gap: 14rpx;
+  min-height: 58rpx;
+}
+
+.mood-item__who {
+  flex-shrink: 0;
+  width: 44rpx;
+  color: #9a9288;
+  font-size: 23rpx;
+  line-height: 36rpx;
+}
+
+.mood-editor {
+  margin-top: 20rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx dashed #eee1d8;
+}
+
+.mood-editor__hint {
+  color: #9a9288;
+  font-size: 23rpx;
+  line-height: 36rpx;
+}
+
+.mood-editor__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 12rpx;
+}
+
+.mood-option {
+  margin: 0;
+  padding: 10rpx 16rpx;
+  border: 2rpx solid #eee1d8;
+  border-radius: 999rpx;
+  background: #fffaf5;
+  color: #7a6a54;
+  font-size: 22rpx;
+  line-height: 34rpx;
+}
+
+.mood-option--active {
+  border-color: #c9ddc5;
+  background: #eaf3e8;
+  color: #4f715b;
+}
+
+.mood-option::after,
+.manage-link::after,
+.media-remove::after {
+  display: none;
+}
+
+.record-detail__empty {
+  margin-top: 8rpx;
+  color: #9a9288;
+  font-size: 26rpx;
+  line-height: 38rpx;
+}
+
+.detail-media {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.detail-media__item {
+  position: relative;
+  min-width: 0;
+}
+
+.detail-media__image {
+  width: 100%;
+  height: 156rpx;
+  border-radius: 14rpx;
+  background: #f4efe8;
+}
+
+.detail-media__removed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  height: 156rpx;
+  padding: 16rpx;
+  border: 2rpx dashed #ded5cc;
+  border-radius: 14rpx;
+  background: #faf7f2;
+  color: #a49a90;
+  font-size: 22rpx;
+  line-height: 32rpx;
+  text-align: center;
+}
+
+.media-remove {
+  position: absolute;
+  right: 8rpx;
+  bottom: 8rpx;
+  margin: 0;
+  padding: 6rpx 12rpx;
+  border: 0;
+  border-radius: 999rpx;
+  background: rgba(43, 42, 40, 0.72);
+  color: #fff;
+  font-size: 20rpx;
+  line-height: 30rpx;
+}
+
+.record-detail__traces {
+  margin-top: 24rpx;
+}
+
+.trace-item {
+  padding: 22rpx 0;
+  border-top: 2rpx solid #eee7de;
+}
+
+.trace-item__who {
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.trace-item__text {
+  margin-top: 8rpx;
+  color: #2b2a28;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.content-edited {
+  margin-left: 12rpx;
+  color: #aaa096;
+  font-size: 21rpx;
+  font-weight: 400;
+}
+
+.content-removed {
+  color: #a49a90;
+  font-size: 25rpx;
+  font-style: italic;
+  line-height: 40rpx;
+}
+
+.trace-manage,
+.trace-editor__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  margin-top: 12rpx;
+}
+
+.manage-link {
+  margin: 0;
+  padding: 4rpx 0;
+  border: 0;
+  background: transparent;
+  color: #5f7f6a;
+  font-size: 23rpx;
+  line-height: 36rpx;
+}
+
+.manage-link--danger {
+  color: #c65f54;
+}
+
+.manage-link--save {
+  color: #aa6e62;
+  font-weight: 600;
+}
+
+.trace-editor {
+  margin-top: 16rpx;
+  padding: 18rpx;
+  border-radius: 14rpx;
+  background: #faf7f2;
+}
+
+.trace-editor__input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 132rpx;
+  padding: 16rpx;
+  border: 2rpx solid #e7ded5;
+  border-radius: 12rpx;
+  background: #fffdf9;
+  color: #2b2a28;
+  font-size: 27rpx;
+  line-height: 42rpx;
+}
+
+.detail-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-top: 32rpx;
+}
+
+.wish-source {
+  margin-top: 24rpx;
+  padding: 28rpx 30rpx;
+}
+
+.wish-source__eyebrow {
+  color: #5f7f6a;
+  font-size: 23rpx;
+  line-height: 34rpx;
+}
+
+.wish-source__title {
+  margin-top: 8rpx;
+  color: #2b2a28;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+}
+
+.wish-source__text {
+  margin-top: 10rpx;
+  color: #68635d;
+  font-size: 25rpx;
+  line-height: 39rpx;
+}
+
+.wish-source__link {
+  margin-top: 16rpx;
+  color: #aa6e62;
+  font-size: 25rpx;
+  line-height: 38rpx;
+}

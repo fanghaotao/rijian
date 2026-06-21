@@ -1,0 +1,39 @@
+.waiting {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.waiting-card {
+  width: 100%;
+  padding: 48rpx 40rpx;
+}
+
+.waiting-card__title {
+  color: #2b2a28;
+  font-size: 44rpx;
+  font-weight: 600;
+  line-height: 64rpx;
+}
+
+.waiting-card__text {
+  margin: 24rpx 0 40rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 50rpx;
+}
+
+.waiting-card__link {
+  margin: 28rpx 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5f7f6a;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.waiting-card__link::after {
+  display: none;
+}

@@ -1,0 +1,77 @@
+.custom-form {
+  padding: 32rpx;
+}
+
+.field + .field {
+  margin-top: 28rpx;
+}
+
+.field__label {
+  color: #68635d;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.field__input,
+.field__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 12rpx;
+  border: 2rpx solid #eee7de;
+  border-radius: 16rpx;
+  background: #fffdf8;
+  color: #2b2a28;
+  font-size: 28rpx;
+}
+
+.field__input {
+  height: 84rpx;
+  padding: 0 24rpx;
+}
+
+.field__textarea {
+  min-height: 150rpx;
+  padding: 22rpx 24rpx;
+  line-height: 42rpx;
+}
+
+.field__hint {
+  margin-top: 8rpx;
+  color: #9a9288;
+  font-size: 22rpx;
+  text-align: right;
+}
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.category-item {
+  min-width: 132rpx;
+  height: 68rpx;
+  margin: 0;
+  padding: 0 22rpx;
+  border: 2rpx solid #eee7de;
+  border-radius: 34rpx;
+  background: #fff;
+  color: #68635d;
+  font-size: 24rpx;
+  line-height: 68rpx;
+}
+
+.category-item::after {
+  display: none;
+}
+
+.category-item--active {
+  border-color: #dcead8;
+  background: #eaf3e8;
+  color: #5f7f6a;
+}
+
+.save-action {
+  margin-top: 32rpx;
+}

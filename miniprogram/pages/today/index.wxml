@@ -1,0 +1,32 @@
+<view class="page-shell">
+  <view class="page-header">
+    <view class="page-title">今天，一起做件小事</view>
+    <view class="page-subtitle">不必多大，只要对彼此有意义。</view>
+  </view>
+
+  <anniversary-card
+    wx:if="{{homeAnniversary}}"
+    anniversary="{{homeAnniversary}}"
+    home="{{true}}"
+    bind:open="handleOpenAnniversary"
+    bind:start="handleStartAnniversary"
+  />
+
+  <today-action-card
+    view="{{view}}"
+    bind:accept="handleAccept"
+    bind:complete="handleComplete"
+    bind:seen="handleSeen"
+    bind:replenish="handleReplenish"
+    bind:change="handleChange"
+    bind:pickwish="handlePickWish"
+    bind:custom="handleCustomAction"
+    bind:openrecord="handleOpenRecord"
+    bind:addwish="handleAddWish"
+  />
+
+  <view class="section" wx:if="{{recentRecord}}">
+    <view class="section-title">最近的我们</view>
+    <timeline-record-card record="{{recentRecord}}" bind:open="handleOpenRecord" />
+  </view>
+</view>

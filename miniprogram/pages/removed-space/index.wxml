@@ -1,0 +1,8 @@
+<view class="page-shell removed">
+  <view class="removed-card paper-card">
+    <view class="removed-card__label">小空间已关闭</view>
+    <view class="removed-card__title">这里不会再生成新的今日小行动</view>
+    <view class="removed-card__text">已留下的内容会按后续数据规则处理。你可以之后重新创建新的空间。</view>
+    <action-button text="创建新的空间" variant="primary" bind:actiontap="handleCreate" />
+  </view>
+</view>

@@ -1,0 +1,6 @@
+<view class="space-card paper-card">
+  <view class="space-card__names">{{space.names}}</view>
+  <view class="space-card__date">从 {{space.openedAt}} 开始留下日常</view>
+  <view class="space-card__note">{{space.note}}</view>
+  <view class="space-card__mode">{{space.mode}}</view>
+</view>

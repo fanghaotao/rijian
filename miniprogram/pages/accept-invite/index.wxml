@@ -1,0 +1,14 @@
+<view class="page-shell">
+  <page-nav title="空间邀请" fallback="welcome" />
+  <view class="page-header">
+    <view class="page-title">进入这个小空间吗？</view>
+    <view class="page-subtitle">这里的内容只属于你们两个人。接受后，才会正式打开空间。</view>
+  </view>
+
+  <view class="accept-card paper-card">
+    <view class="accept-card__title">你收到了一份邀请</view>
+    <view class="accept-card__text">进入后，你们可以一起做今日小行动、保存愿望，也能回看共同留下的记录。</view>
+    <action-button text="进入小空间" variant="primary" loading="{{submitting}}" disabled="{{!code || submitting}}" bind:actiontap="handleAccept" />
+    <button class="accept-card__link" bindtap="handleLater">暂时不了</button>
+  </view>
+</view>

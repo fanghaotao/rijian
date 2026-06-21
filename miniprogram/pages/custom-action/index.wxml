@@ -1,0 +1,57 @@
+<view class="page-shell">
+  <page-nav title="自定义小行动" />
+  <view class="page-header">
+    <view class="page-title">今天想一起做什么？</view>
+    <view class="page-subtitle">真实生活里的小事，也可以直接成为今天。</view>
+  </view>
+
+  <view class="custom-form surface-card">
+    <view class="field">
+      <view class="field__label">小行动标题</view>
+      <input
+        class="field__input"
+        maxlength="20"
+        placeholder="例如：睡前一起听一首歌"
+        value="{{title}}"
+        bindinput="handleTitle"
+      />
+      <view class="field__hint">{{title.length}} / 20</view>
+    </view>
+
+    <view class="field">
+      <view class="field__label">更像哪一类？</view>
+      <view class="category-list">
+        <button
+          wx:for="{{categories}}"
+          wx:key="*this"
+          class="category-item {{category === item ? 'category-item--active' : ''}}"
+          data-category="{{item}}"
+          bindtap="handleCategory"
+        >
+          {{item}}
+        </button>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field__label">一句说明，可不填</view>
+      <textarea
+        class="field__textarea"
+        maxlength="80"
+        placeholder="不需要做得很完整，只要让彼此知道。"
+        value="{{hint}}"
+        bindinput="handleHint"
+      />
+    </view>
+
+    <view class="save-action">
+      <action-button
+        text="创建并开始"
+        variant="primary"
+        loading="{{submitting}}"
+        disabled="{{submitting}}"
+        bind:actiontap="handleSubmit"
+      />
+    </view>
+  </view>
+</view>

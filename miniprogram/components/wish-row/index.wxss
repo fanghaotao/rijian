@@ -1,0 +1,51 @@
+.wish-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  min-height: 128rpx;
+  border-bottom: 2rpx solid #eee7de;
+}
+
+.wish-row:last-child {
+  border-bottom: 0;
+}
+
+.wish-row__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 999rpx;
+  background: #eaf3e8;
+  color: #5f7f6a;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.wish-row__main {
+  flex: 1;
+  min-width: 0;
+}
+
+.wish-row__title {
+  overflow: hidden;
+  color: #2b2a28;
+  font-size: 30rpx;
+  line-height: 44rpx;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.wish-row__meta {
+  margin-top: 6rpx;
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.wish-row__arrow {
+  color: #c9bfb4;
+  font-size: 40rpx;
+  line-height: 40rpx;
+}

@@ -1,0 +1,60 @@
+<view class="page-shell">
+  <page-nav title="回应" />
+  <view class="page-header">
+    <view class="page-title">TA 给今天留了一半</view>
+    <view class="page-subtitle">一句回应也可以，不用写很多。</view>
+  </view>
+
+  <block wx:if="{{!submitted}}">
+    <pending-response-card
+      record="{{record}}"
+      bind:seen="handleSeen"
+      bind:completed="handleCompleted"
+      bind:later="handleLater"
+      bind:replenish="handleReplenish"
+    />
+
+    <view class="respond-box surface-card">
+      <view class="respond-box__label">想补一句什么？</view>
+      <textarea
+        class="respond-box__input"
+        maxlength="80"
+        placeholder="不用写很多，一句话也可以。"
+        value="{{responseText}}"
+        bindinput="handleInput"
+      />
+      <view class="respond-box__label respond-box__label--soft">这一刻是什么心情？</view>
+      <view class="mood-list">
+        <button
+          wx:for="{{moods}}"
+          wx:key="*this"
+          class="mood-item {{mood === item ? 'mood-item--active' : ''}}"
+          data-mood="{{item}}"
+          bindtap="handleMood"
+        >
+          {{item}}
+        </button>
+      </view>
+      <button class="upload-button" bindtap="handleChooseMedia">上传图片</button>
+      <view class="upload-hint">还可以上传 {{mediaLimitRemaining}} 张，最多 3 张</view>
+      <view wx:if="{{media.length}}" class="media-grid">
+        <image
+          wx:for="{{media}}"
+          wx:key="tempFilePath"
+          class="media-grid__image"
+          data-index="{{index}}"
+          src="{{item.tempFilePath}}"
+          mode="aspectFill"
+          bindtap="handlePreviewMedia"
+        />
+      </view>
+      <action-button text="{{submitText}}" variant="primary" loading="{{submitting}}" disabled="{{submitting}}" bind:actiontap="handleSubmit" />
+    </view>
+  </block>
+
+  <view wx:else class="done-card paper-card">
+    <view class="done-card__title">{{successTitle}}</view>
+    <view class="done-card__text">{{successText}}</view>
+    <action-button text="回到今天" variant="primary" bind:actiontap="handleBackToday" />
+  </view>
+</view>

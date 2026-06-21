@@ -1,0 +1,8 @@
+{
+  "component": true,
+  "styleIsolation": "shared",
+  "usingComponents": {
+    "action-button": "../action-button/index",
+    "status-chip": "../status-chip/index"
+  }
+}

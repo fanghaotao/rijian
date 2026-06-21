@@ -1,0 +1,45 @@
+<view class="page-shell">
+  <page-nav title="留下记录" />
+  <view class="page-header">
+    <view class="page-title">留下你这一半</view>
+    <view class="page-subtitle">不用写很多，一句话也可以。</view>
+  </view>
+
+  <view class="complete-card surface-card">
+    <status-chip text="{{mode === 'append' ? '继续补充' : '今日小行动'}}" type="source" />
+    <view class="complete-card__title">{{action.title}}</view>
+    <textarea
+      class="complete-card__input"
+      maxlength="120"
+      placeholder="想留下一句什么？"
+      value="{{note}}"
+      bindinput="handleInput"
+    />
+    <view class="complete-card__label">这一下是什么心情？</view>
+    <view class="mood-list">
+      <button
+        wx:for="{{moods}}"
+        wx:key="*this"
+        class="mood-item {{mood === item ? 'mood-item--active' : ''}}"
+        data-mood="{{item}}"
+        bindtap="handleMood"
+      >
+        {{item}}
+      </button>
+    </view>
+    <button class="upload-button" bindtap="handleChooseMedia">上传图片</button>
+    <view class="upload-hint">还可以上传 {{mediaLimitRemaining}} 张，最多 3 张</view>
+    <view wx:if="{{media.length}}" class="media-grid">
+      <image
+        wx:for="{{media}}"
+        wx:key="tempFilePath"
+        class="media-grid__image"
+        data-index="{{index}}"
+        src="{{item.tempFilePath}}"
+        mode="aspectFill"
+        bindtap="handlePreviewMedia"
+      />
+    </view>
+    <action-button text="这样留下" variant="primary" loading="{{submitting}}" disabled="{{submitting}}" bind:actiontap="handleSubmit" />
+  </view>
+</view>

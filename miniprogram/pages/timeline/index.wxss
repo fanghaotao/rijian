@@ -1,0 +1,62 @@
+.pending-entry {
+  margin-bottom: 48rpx;
+  padding: 32rpx;
+}
+
+.pending-entry__title {
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 48rpx;
+}
+
+.pending-entry__text {
+  margin: 12rpx 0 28rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.timeline-empty {
+  padding: 36rpx 32rpx;
+  text-align: center;
+}
+
+.timeline-empty__image {
+  display: block;
+  width: 240rpx;
+  height: 240rpx;
+  margin: -4rpx auto 8rpx;
+}
+
+.timeline-empty__title {
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 46rpx;
+}
+
+.timeline-empty__text {
+  margin-top: 12rpx;
+  color: #68635d;
+  font-size: 27rpx;
+  line-height: 42rpx;
+}
+
+.date-group {
+  margin-top: 40rpx;
+}
+
+.date-group__title {
+  margin-bottom: 20rpx;
+  color: #2b2a28;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 52rpx;
+}
+
+.date-group__records {
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}

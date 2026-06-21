@@ -1,0 +1,35 @@
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 42rpx;
+  padding: 0 18rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+  font-weight: 500;
+  line-height: 32rpx;
+}
+
+.status-chip--neutral {
+  background: #f3eee7;
+  color: #68635d;
+}
+
+.status-chip--soft {
+  background: #eff5ec;
+  color: #5f7f6a;
+}
+
+.status-chip--pending {
+  background: #fbe3dc;
+  color: #c65f59;
+}
+
+.status-chip--seen {
+  background: #eaf3e8;
+  color: #5f7f6a;
+}
+
+.status-chip--source {
+  background: #f5f0e8;
+  color: #7a6a54;
+}

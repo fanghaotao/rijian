@@ -1,0 +1,68 @@
+.wish-form {
+  padding: 32rpx;
+}
+
+.field + .field {
+  margin-top: 28rpx;
+}
+
+.field__label {
+  color: #68635d;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.field__input,
+.field__textarea {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 12rpx;
+  padding: 0 24rpx;
+  border: 2rpx solid #eee7de;
+  border-radius: 16rpx;
+  background: #fffdf8;
+  color: #2b2a28;
+  font-size: 28rpx;
+}
+
+.field__input {
+  height: 84rpx;
+}
+
+.field__textarea {
+  min-height: 160rpx;
+  padding-top: 22rpx;
+  line-height: 42rpx;
+}
+
+.category-list {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 14rpx;
+}
+
+.category-item {
+  flex: 1;
+  height: 72rpx;
+  margin: 0;
+  border: 2rpx solid #eee7de;
+  border-radius: 16rpx;
+  background: #fff;
+  color: #68635d;
+  font-size: 25rpx;
+  line-height: 72rpx;
+}
+
+.category-item::after {
+  display: none;
+}
+
+.category-item--active {
+  border-color: #dcead8;
+  background: #eaf3e8;
+  color: #5f7f6a;
+}
+
+.save-action {
+  margin-top: 32rpx;
+}

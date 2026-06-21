@@ -1,0 +1,25 @@
+<view class="page-shell">
+  <page-nav title="关闭空间" />
+  <view class="page-header">
+    <view class="page-title">关闭这个小空间</view>
+    <view class="page-subtitle">这是一个边界操作。这里不做情绪挽留，只把影响说清楚。</view>
+  </view>
+
+  <view class="close-card note-card">
+    <view class="close-card__title">关闭后会发生什么</view>
+    <view class="close-card__item">1. 不再生成今日小行动，也不能继续互动。</view>
+    <view class="close-card__item">2. 已有共同记录进入只读或后续处理状态。</view>
+    <view class="close-card__item">3. 你仍然可以在后续数据规则里处理自己留下的内容。</view>
+  </view>
+
+  <checkbox-group class="confirm-row" bindchange="handleCheck">
+    <label class="confirm-row__label">
+      <checkbox value="confirmed" color="#E76F61" />
+      <text>我已了解关闭后的影响</text>
+    </label>
+  </checkbox-group>
+
+  <view class="close-action">
+    <action-button text="关闭这个小空间" variant="plain" bind:actiontap="handleClose" />
+  </view>
+</view>

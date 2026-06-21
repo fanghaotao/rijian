@@ -1,0 +1,15 @@
+<view class="pending-card note-card">
+  <view class="pending-card__top">
+    <status-chip text="待回应" type="pending" />
+    <view class="pending-card__source">{{record.actionTitle}}</view>
+  </view>
+  <view class="pending-card__title">TA 的这一半</view>
+  <view class="pending-card__content">{{record.partnerTrace.text}}</view>
+  <view class="pending-card__hint">一句回应也可以。</view>
+  <action-button text="我看见了" variant="soft" bind:actiontap="handleSeen" />
+  <view class="pending-card__links">
+    <button class="pending-card__link" bindtap="handleCompleted">我也完成了</button>
+    <button class="pending-card__link" bindtap="handleLater">改天一起做</button>
+    <button class="pending-card__link" bindtap="handleReplenish">补上我这一半</button>
+  </view>
+</view>

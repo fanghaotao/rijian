@@ -1,0 +1,120 @@
+<view class="page-shell" wx:if="{{record}}">
+  <page-nav title="时间线" />
+  <view class="page-header">
+    <view class="page-title">这一天</view>
+    <view class="page-subtitle">{{record.date}} · {{record.source}}</view>
+  </view>
+
+  <view class="record-detail paper-card">
+    <view class="record-detail__top">
+      <status-chip text="{{record.source}}" type="source" />
+      <status-chip text="{{record.status === 'pending_partner' ? '待对方回应' : record.status === 'pending_me' ? '待补上' : record.status === 'completed_together' ? '已共同完成' : record.status === 'archived' ? '已归档' : '已回应'}}" type="{{record.status === 'pending_me' ? 'pending' : 'seen'}}" />
+    </view>
+    <view class="record-detail__title">{{record.title}}</view>
+    <view class="record-detail__section">
+      <view class="record-detail__label">这一天的心情</view>
+      <view wx:if="{{record.moods.length}}" class="mood-list">
+        <view class="mood-item" wx:for="{{record.moods}}" wx:key="id">
+          <view class="mood-item__who">{{item.owner === 'me' ? '我' : 'TA'}}</view>
+          <view wx:if="{{item.removed}}" class="content-removed">已移除心情</view>
+          <view wx:else class="record-detail__mood">
+            {{item.value}}
+            <text wx:if="{{item.editedAt}}" class="content-edited">已编辑</text>
+          </view>
+          <button
+            wx:if="{{managing && item.owner === 'me' && !item.removed}}"
+            class="manage-link manage-link--danger"
+            bindtap="handleRemoveMood"
+          >移除</button>
+        </view>
+      </view>
+      <view wx:else class="record-detail__empty">还没有写下心情</view>
+      <view wx:if="{{managing && record.myMood && !record.myMood.removed}}" class="mood-editor">
+        <view class="mood-editor__hint">更新我的心情</view>
+        <view class="mood-editor__options">
+          <button
+            class="mood-option {{record.myMood && !record.myMood.removed && record.myMood.value === item ? 'mood-option--active' : ''}}"
+            wx:for="{{moodOptions}}"
+            wx:key="*this"
+            data-mood="{{item}}"
+            bindtap="handleMoodSelect"
+          >{{item}}</button>
+        </view>
+      </view>
+    </view>
+    <view class="record-detail__section">
+      <view class="record-detail__label">这一天的图片</view>
+      <view wx:if="{{record.media.length}}" class="detail-media">
+        <view
+          wx:for="{{record.media}}"
+          wx:key="id"
+          class="detail-media__item"
+        >
+          <view wx:if="{{item.removed}}" class="detail-media__removed">已移除一张图片</view>
+          <image
+            wx:else
+            class="detail-media__image"
+            data-id="{{item.id}}"
+            src="{{item.previewUrl || item.fileID}}"
+            mode="aspectFill"
+            bindtap="handlePreviewMedia"
+          />
+          <button
+            wx:if="{{managing && item.owner === 'me' && !item.removed}}"
+            class="media-remove"
+            data-id="{{item.id}}"
+            catchtap="handleRemoveMedia"
+          >移除</button>
+        </view>
+      </view>
+      <view wx:else class="record-detail__empty">还没有留下图片</view>
+    </view>
+    <view class="record-detail__traces">
+      <view wx:for="{{record.traces}}" wx:key="id" class="trace-item">
+        <view class="trace-item__who">{{item.userId === 'me' ? '我' : 'TA'}}</view>
+        <view wx:if="{{item.removed}}" class="content-removed">已移除这段文字</view>
+        <block wx:else>
+          <view class="trace-item__text">
+            {{item.text}}
+            <text wx:if="{{item.editedAt}}" class="content-edited">已编辑</text>
+          </view>
+          <view wx:if="{{managing && item.userId === 'me'}}" class="trace-manage">
+            <button class="manage-link" data-id="{{item.id}}" bindtap="handleStartEditTrace">编辑</button>
+            <button class="manage-link manage-link--danger" data-id="{{item.id}}" bindtap="handleRemoveTrace">移除</button>
+          </view>
+          <view wx:if="{{editTraceId === item.id}}" class="trace-editor">
+            <textarea
+              class="trace-editor__input"
+              maxlength="200"
+              value="{{editTraceText}}"
+              bindinput="handleTraceInput"
+            />
+            <view class="trace-editor__actions">
+              <button class="manage-link" bindtap="handleCancelTraceEdit">取消</button>
+              <button class="manage-link manage-link--save" bindtap="handleSaveTrace">保存</button>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{record.wishId}}" class="wish-source note-card" bindtap="handleOpenWish">
+    <view class="wish-source__eyebrow">来自愿望池</view>
+    <view class="wish-source__title">{{record.title}}</view>
+    <view class="wish-source__text">这个愿望已经从“想一起做”，变成了你们留下的一天。</view>
+    <view class="wish-source__link">看看原愿望 ›</view>
+  </view>
+
+  <view wx:if="{{record.anniversaryId}}" class="wish-source anniversary-source note-card" bindtap="handleOpenAnniversary">
+    <view class="wish-source__eyebrow">属于一个纪念日</view>
+    <view class="wish-source__title">{{record.anniversaryYear || record.date}} · {{record.title}}</view>
+    <view class="wish-source__text">这段内容会留在纪念日详情里，成为历年的其中一页。</view>
+    <view class="wish-source__link">回到纪念日 ›</view>
+  </view>
+
+  <view class="detail-actions">
+    <action-button wx:if="{{record.canRespond}}" text="{{record.status === 'archived' ? '现在补一句' : '我看见了'}}" variant="soft" bind:actiontap="handleRespond" />
+    <action-button text="{{managing ? '完成管理' : '管理我留下的内容'}}" variant="plain" bind:actiontap="handleToggleManage" />
+  </view>
+</view>

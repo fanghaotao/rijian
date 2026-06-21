@@ -1,0 +1,32 @@
+<view class="page-shell">
+  <page-nav title="愿望池" />
+  <view class="page-header">
+    <view class="page-title">添加愿望</view>
+    <view class="page-subtitle">{{anniversaryId ? '先留一个今年想怎么过的念头，之后再一起补充。' : '把“下次吧”先放进这里。'}}</view>
+  </view>
+
+  <view class="wish-form surface-card">
+    <view class="field">
+      <view class="field__label">{{anniversaryId ? '今年的纪念计划' : '愿望'}}</view>
+      <input class="field__input" maxlength="24" placeholder="例如：周末去河边散步" data-field="title" value="{{title}}" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <view class="field__label">分类</view>
+      <view class="category-list">
+        <button class="category-item {{category === '想一起做' ? 'category-item--active' : ''}}" data-category="想一起做" bindtap="handleCategory">想一起做</button>
+        <button class="category-item {{category === '想吃' ? 'category-item--active' : ''}}" data-category="想吃" bindtap="handleCategory">想吃</button>
+        <button class="category-item {{category === '想去' ? 'category-item--active' : ''}}" data-category="想去" bindtap="handleCategory">想去</button>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field__label">备注</view>
+      <textarea class="field__textarea" maxlength="80" placeholder="不用写攻略，一句话就好。" data-field="description" value="{{description}}" bindinput="handleInput" />
+    </view>
+  </view>
+
+  <view class="save-action">
+    <action-button text="保存愿望" variant="primary" bind:actiontap="handleSave" />
+  </view>
+</view>

@@ -1,0 +1,26 @@
+.privacy-list {
+  padding: 0 32rpx;
+}
+
+.privacy-note {
+  margin-top: 32rpx;
+  padding: 32rpx;
+}
+
+.privacy-note__title {
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 48rpx;
+}
+
+.privacy-note__text {
+  margin-top: 12rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.privacy-action {
+  margin-top: 40rpx;
+}

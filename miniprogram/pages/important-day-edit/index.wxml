@@ -1,0 +1,98 @@
+<view class="page-shell">
+  <page-nav title="纪念日" />
+  <view class="page-header">
+    <view class="page-title">{{anniversaryId ? '编辑纪念日' : '添加纪念日'}}</view>
+    <view class="page-subtitle">把日期留下，也写一点为什么它只属于你们。</view>
+  </view>
+
+  <view class="cover-picker" bindtap="handleChooseCover">
+    <image
+      wx:if="{{coverPreviewUrl}}"
+      class="cover-picker__image"
+      src="{{coverPreviewUrl}}"
+      mode="aspectFill"
+    />
+    <view class="cover-picker__wash"></view>
+    <view class="cover-picker__content">
+      <view class="cover-picker__title">{{coverPreviewUrl ? '更换背景图片' : '设置纪念日背景'}}</view>
+      <view class="cover-picker__text">选一张对你们有意义的照片</view>
+    </view>
+  </view>
+  <button wx:if="{{coverPreviewUrl}}" class="cover-remove" bindtap="handleRemoveCover">移除背景图片</button>
+
+  <view class="anniversary-form surface-card">
+    <view class="field">
+      <view class="field__label">纪念日名称</view>
+      <input class="field__input" maxlength="24" placeholder="例如：在一起纪念日" data-field="title" value="{{title}}" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <view class="field__label">日期</view>
+      <picker mode="date" value="{{dateText}}" bindchange="handleDate">
+        <view class="field__date">{{dateText}}</view>
+      </picker>
+    </view>
+
+    <view class="field">
+      <view class="field__label">怎么计算</view>
+      <view class="option-list">
+        <button class="option-item {{type === 'count_up' ? 'option-item--active' : ''}}" data-type="count_up" bindtap="handleType">
+          <view class="option-item__title">累计相伴</view>
+          <view class="option-item__text">显示已经过去多少天，也计算下一次周年</view>
+        </button>
+        <button class="option-item {{type === 'annual' ? 'option-item--active' : ''}}" data-type="annual" bindtap="handleType">
+          <view class="option-item__title">每年纪念</view>
+          <view class="option-item__text">每年在同一天提醒你们</view>
+        </button>
+        <button class="option-item {{type === 'one_time' ? 'option-item--active' : ''}}" data-type="one_time" bindtap="handleType">
+          <view class="option-item__title">一次约定</view>
+          <view class="option-item__text">只为一个未来或过去的特别日期倒数</view>
+        </button>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field__label">属于哪一类</view>
+      <view class="category-list">
+        <button class="category-item {{category === 'relationship' ? 'category-item--active' : ''}}" data-category="relationship" bindtap="handleCategory">在一起</button>
+        <button class="category-item {{category === 'first_meet' ? 'category-item--active' : ''}}" data-category="first_meet" bindtap="handleCategory">第一次</button>
+        <button class="category-item {{category === 'travel' ? 'category-item--active' : ''}}" data-category="travel" bindtap="handleCategory">旅行</button>
+        <button class="category-item {{category === 'home' ? 'category-item--active' : ''}}" data-category="home" bindtap="handleCategory">我们的家</button>
+        <button class="category-item {{category === 'wedding' ? 'category-item--active' : ''}}" data-category="wedding" bindtap="handleCategory">婚姻</button>
+        <button class="category-item {{category === 'custom' ? 'category-item--active' : ''}}" data-category="custom" bindtap="handleCategory">专属纪念</button>
+      </view>
+    </view>
+
+    <view class="field">
+      <view class="field__label">为什么值得记住</view>
+      <textarea
+        class="field__textarea"
+        maxlength="160"
+        placeholder="一句话就好，例如：从这一天开始，我们有了共同的时间。"
+        data-field="story"
+        value="{{story}}"
+        bindinput="handleInput"
+      />
+    </view>
+
+    <view class="switch-row">
+      <view>
+        <view class="switch-row__title">展示在首页</view>
+        <view class="switch-row__text">平时优先展示；有 7 天内的纪念日时会暂时让位</view>
+      </view>
+      <switch color="#E76F61" checked="{{isFeatured}}" bindchange="handleFeatured" />
+    </view>
+
+    <view class="switch-row">
+      <view>
+        <view class="switch-row__title">临近提醒</view>
+        <view class="switch-row__text">进入 7 天倒数后，自动出现在首页</view>
+      </view>
+      <switch color="#E76F61" checked="{{reminderEnabled}}" bindchange="handleReminder" />
+    </view>
+  </view>
+
+  <view class="save-action">
+    <action-button text="保存纪念日" variant="primary" loading="{{loading}}" disabled="{{loading}}" bind:actiontap="handleSave" />
+  </view>
+</view>

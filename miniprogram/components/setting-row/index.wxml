@@ -1,0 +1,7 @@
+<view class="setting-row {{danger ? 'setting-row--danger' : ''}}" bindtap="handleTap">
+  <view class="setting-row__main">
+    <view class="setting-row__title">{{title}}</view>
+    <view class="setting-row__desc">{{desc}}</view>
+  </view>
+  <view class="setting-row__arrow">›</view>
+</view>

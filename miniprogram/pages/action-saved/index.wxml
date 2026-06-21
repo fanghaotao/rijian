@@ -1,0 +1,14 @@
+<view class="page-shell">
+  <page-nav title="已留下" />
+  <view class="page-header">
+    <view class="page-title">已经留下了</view>
+    <view class="page-subtitle">对方可以之后再回应，今天不用停在这里。</view>
+  </view>
+
+  <timeline-record-card wx:if="{{record}}" record="{{record}}" />
+
+  <view class="saved-actions">
+    <action-button text="回到今天" variant="primary" bind:actiontap="handleToday" />
+    <action-button text="看时间线" variant="plain" bind:actiontap="handleTimeline" />
+  </view>
+</view>

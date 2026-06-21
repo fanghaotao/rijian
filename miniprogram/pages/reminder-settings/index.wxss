@@ -1,0 +1,70 @@
+.reminder-card {
+  padding: 0 32rpx;
+}
+
+.reminder-row,
+.time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 128rpx;
+  border-bottom: 2rpx solid #eee7de;
+  gap: 24rpx;
+}
+
+.time-row {
+  border-bottom: 0;
+}
+
+.reminder-row__title {
+  color: #2b2a28;
+  font-size: 30rpx;
+  line-height: 44rpx;
+}
+
+.reminder-row__desc {
+  margin-top: 6rpx;
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.time-row__value {
+  min-width: 132rpx;
+  padding: 12rpx 20rpx;
+  border-radius: 999rpx;
+  background: #fbe3dc;
+  color: #c65f59;
+  font-size: 28rpx;
+  text-align: center;
+}
+
+.save-action {
+  margin-top: 32rpx;
+}
+
+.subscription-note {
+  margin-top: 24rpx;
+  padding: 26rpx 28rpx;
+}
+
+.subscription-note__title {
+  color: #2b2a28;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 42rpx;
+}
+
+.subscription-note__text {
+  margin-top: 8rpx;
+  color: #aa6258;
+  font-size: 25rpx;
+  line-height: 38rpx;
+}
+
+.subscription-note__hint {
+  margin-top: 10rpx;
+  color: #817870;
+  font-size: 23rpx;
+  line-height: 37rpx;
+}

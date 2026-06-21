@@ -1,0 +1,18 @@
+<view class="page-shell">
+  <page-nav title="今日小行动" />
+  <view class="page-header">
+    <view class="page-title">今日小行动</view>
+    <view class="page-subtitle">看清楚这件小事，再轻轻接下。</view>
+  </view>
+
+  <view class="detail-card paper-card">
+    <view class="detail-card__label">{{action.source === 'wish_pool' ? '来自愿望池' : '系统推荐'}}</view>
+    <view class="detail-card__title">{{action.title}}</view>
+    <view class="detail-card__chips">
+      <status-chip wx:for="{{action.tags}}" wx:key="*this" text="{{item}}" type="soft" />
+    </view>
+    <view class="detail-card__text">{{action.hint || '不需要做得很完整，只要给彼此留下一点点。'}}</view>
+    <action-button text="接受" variant="primary" loading="{{submitting}}" disabled="{{submitting}}" bind:actiontap="handleAccept" />
+    <button class="detail-card__link" disabled="{{submitting}}" bindtap="handleChange">先不做，换一个</button>
+  </view>
+</view>

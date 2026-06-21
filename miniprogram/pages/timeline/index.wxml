@@ -1,0 +1,31 @@
+<view class="page-shell">
+  <view class="page-header">
+    <view class="page-title">时间线</view>
+    <view class="page-subtitle">这些小事没有消失，它们被你们一起留住了。</view>
+  </view>
+
+  <view wx:if="{{pendingRecord}}" class="pending-entry note-card">
+    <view class="pending-entry__title">有一条可以轻轻补上</view>
+    <view class="pending-entry__text">{{pendingRecord.actionTitle}}</view>
+    <action-button text="我看见了" variant="soft" bind:actiontap="handleRespond" />
+  </view>
+
+  <view wx:if="{{empty}}" class="timeline-empty note-card">
+    <image class="timeline-empty__image" src="/assets/empty-timeline.png" mode="aspectFit" />
+    <view class="timeline-empty__title">这里会慢慢留下你们的小事</view>
+    <view class="timeline-empty__text">完成一次今日小行动后，共同记录会出现在这里。</view>
+  </view>
+
+  <view wx:for="{{groups}}" wx:key="date" class="date-group">
+    <view class="date-group__title">{{item.date}}</view>
+    <view class="date-group__records">
+      <timeline-record-card
+        wx:for="{{item.records}}"
+        wx:for-item="record"
+        wx:key="id"
+        record="{{record}}"
+        bind:open="handleOpenRecord"
+      />
+    </view>
+  </view>
+</view>

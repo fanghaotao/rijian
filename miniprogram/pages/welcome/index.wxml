@@ -1,0 +1,9 @@
+<view class="page-shell welcome">
+  <view class="welcome__paper paper-card">
+    <view class="welcome__label">只属于两个人的小空间</view>
+    <view class="welcome__title">一起把日子过得更好一点</view>
+    <view class="welcome__text">这里不是聊天框，也不是打卡工具。每天只留下一件小事、一个回应、一个之后还想一起做的愿望。</view>
+    <action-button text="邀请 TA" variant="primary" loading="{{loading}}" disabled="{{loading}}" bind:actiontap="handleCreate" />
+    <button class="welcome__link" disabled="{{loading}}" bindtap="handleAcceptDemo">我收到了邀请</button>
+  </view>
+</view>

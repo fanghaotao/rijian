@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "anniversary-card": "../../components/anniversary-card/index",
+    "pending-response-card": "../../components/pending-response-card/index",
+    "today-action-card": "../../components/today-action-card/index",
+    "timeline-record-card": "../../components/timeline-record-card/index"
+  }
+}

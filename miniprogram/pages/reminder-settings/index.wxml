@@ -1,0 +1,54 @@
+<view class="page-shell">
+  <page-nav title="提醒设置" />
+  <view class="page-header">
+    <view class="page-title">提醒设置</view>
+    <view class="page-subtitle">提醒各自独立，不会变成对对方的催促。</view>
+  </view>
+
+  <view class="reminder-card surface-card">
+    <view class="reminder-row">
+      <view>
+        <view class="reminder-row__title">今日小行动提醒</view>
+        <view class="reminder-row__desc">到时间轻轻提醒你打开今天。</view>
+      </view>
+      <switch color="#E76F61" checked="{{todayReminderEnabled}}" data-field="todayReminderEnabled" bindchange="handleSwitch" />
+    </view>
+
+    <view class="reminder-row">
+      <view>
+        <view class="reminder-row__title">纪念日提醒</view>
+        <view class="reminder-row__desc">进入 7 天倒数时，提醒你们提前想一想。</view>
+      </view>
+      <switch color="#E76F61" checked="{{anniversaryReminderEnabled}}" data-field="anniversaryReminderEnabled" bindchange="handleSwitch" />
+    </view>
+
+    <view class="reminder-row">
+      <view>
+        <view class="reminder-row__title">待回应提醒</view>
+        <view class="reminder-row__desc">有一条可以补上时提醒你。</view>
+      </view>
+      <switch color="#E76F61" checked="{{pendingReminderEnabled}}" data-field="pendingReminderEnabled" bindchange="handleSwitch" />
+    </view>
+
+    <view class="time-row">
+      <view>
+        <view class="reminder-row__title">提醒时间</view>
+        <view class="reminder-row__desc">建议放在晚上，不打扰白天。</view>
+      </view>
+      <picker mode="time" value="{{reminderTime}}" bindchange="handleTime">
+        <view class="time-row__value">{{reminderTime}}</view>
+      </picker>
+    </view>
+  </view>
+
+  <view class="subscription-note note-card">
+    <view class="subscription-note__title">微信订阅通知</view>
+    <view class="subscription-note__text">{{notificationSummary}}</view>
+    <view wx:if="{{platformTemplateCount}}" class="subscription-note__hint">模板已经在公众平台存在，但仍需配置每种通知使用的模板和关键词编号。</view>
+    <view class="subscription-note__hint">微信要求由你主动同意。一次同意通常对应一次发送，消息发出后可以回来续订；拒绝不会影响小程序内的提醒。</view>
+  </view>
+
+  <view class="save-action">
+    <action-button text="保存并申请微信提醒" variant="primary" loading="{{saving}}" disabled="{{saving}}" bind:actiontap="handleSave" />
+  </view>
+</view>

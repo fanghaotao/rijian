@@ -1,0 +1,40 @@
+.invite-card {
+  padding: 40rpx;
+}
+
+.invite-card__label {
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.invite-card__names {
+  margin: 18rpx 0 24rpx;
+  color: #2b2a28;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 60rpx;
+}
+
+.invite-card__text {
+  margin-top: 28rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 48rpx;
+}
+
+.share-button {
+  height: 96rpx;
+  margin: 40rpx 0 20rpx;
+  border: 2rpx solid #eee7de;
+  border-radius: 16rpx;
+  background: #fff;
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 96rpx;
+}
+
+.share-button::after {
+  display: none;
+}

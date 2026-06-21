@@ -1,0 +1,39 @@
+<view class="page-shell">
+  <page-nav title="创建空间" fallback="welcome" />
+  <view class="page-header">
+    <view class="page-title">创建小空间</view>
+    <view class="page-subtitle">先写下你们怎么称呼彼此，之后可以再改。</view>
+  </view>
+
+  <view class="form-card surface-card">
+    <view class="field">
+      <view class="field__label">你的称呼</view>
+      <input
+        class="field__input"
+        type="nickname"
+        maxlength="20"
+        value="{{myName}}"
+        placeholder="选择微信昵称或手动输入"
+        data-field="myName"
+        bindinput="handleInput"
+        bindnicknamereview="handleNicknameReview"
+      />
+    </view>
+    <view class="field">
+      <view class="field__label">TA 的称呼</view>
+      <input class="field__input" maxlength="20" value="{{partnerName}}" placeholder="例如：阿宁" data-field="partnerName" bindinput="handleInput" />
+    </view>
+
+    <view class="field">
+      <view class="field__label">现在的相处状态</view>
+      <view class="mode-list">
+        <button class="mode-item {{mode === '同城但忙碌' ? 'mode-item--active' : ''}}" data-mode="同城但忙碌" bindtap="handleMode">同城但忙碌</button>
+        <button class="mode-item {{mode === '半异地' ? 'mode-item--active' : ''}}" data-mode="半异地" bindtap="handleMode">半异地</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="create-action">
+    <action-button text="生成邀请" variant="primary" loading="{{submitting}}" disabled="{{submitting}}" bind:actiontap="handleNext" />
+  </view>
+</view>

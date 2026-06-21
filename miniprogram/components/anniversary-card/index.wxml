@@ -1,0 +1,32 @@
+<view class="anniversary-card {{home ? 'anniversary-card--home' : ''}} {{anniversary.coverPreviewUrl ? 'anniversary-card--photo' : 'anniversary-card--plain'}}" bindtap="handleOpen">
+  <image
+    wx:if="{{anniversary.coverPreviewUrl}}"
+    class="anniversary-card__cover"
+    src="{{anniversary.coverPreviewUrl}}"
+    mode="aspectFill"
+  />
+  <view class="anniversary-card__wash"></view>
+  <view class="anniversary-card__content">
+    <view class="anniversary-card__top">
+      <view class="anniversary-card__eyebrow">
+        {{anniversary.isToday ? '今天值得认真记住' : anniversary.isUpcomingWithin7Days ? '快到纪念日了' : anniversary.isFeatured ? '首页纪念日' : anniversary.categoryLabel}}
+      </view>
+      <view wx:if="{{anniversary.isFeatured}}" class="anniversary-card__pin">已置顶</view>
+    </view>
+    <view class="anniversary-card__title">{{anniversary.title}}</view>
+    <view class="anniversary-card__metrics">
+      <view class="anniversary-card__metric">{{anniversary.elapsedText}}</view>
+      <view class="anniversary-card__dot">·</view>
+      <view class="anniversary-card__metric anniversary-card__metric--warm">{{anniversary.countdownText}}</view>
+    </view>
+    <view class="anniversary-card__footer">
+      <view class="anniversary-card__date">{{anniversary.dateText}} · {{anniversary.typeLabel}}</view>
+      <button
+        wx:if="{{anniversary.isToday}}"
+        class="anniversary-card__action"
+        catchtap="handleStart"
+      >留下今年的纪念</button>
+      <view wx:else class="anniversary-card__link">查看 ›</view>
+    </view>
+  </view>
+</view>

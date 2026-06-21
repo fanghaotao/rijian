@@ -1,0 +1,10 @@
+<view class="wish-candidate">
+  <view class="wish-candidate__top">
+    <status-chip text="本周可以试试" type="seen" />
+    <view class="wish-candidate__meta">来自愿望池</view>
+  </view>
+  <view class="wish-candidate__title">{{wish.title}}</view>
+  <view class="wish-candidate__desc">{{wish.description}}</view>
+  <action-button text="今天就做" variant="secondary" bind:actiontap="handleDoToday" />
+  <button class="wish-candidate__link" bindtap="handleChange">换一个</button>
+</view>

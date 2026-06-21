@@ -1,0 +1,58 @@
+.today-card {
+  padding: 32rpx;
+}
+
+.today-card__eyebrow {
+  color: #9a9288;
+  font-size: 23rpx;
+  font-weight: 500;
+  line-height: 34rpx;
+}
+
+.today-card__title {
+  margin-top: 12rpx;
+  color: #2b2a28;
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 48rpx;
+}
+
+.today-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 22rpx;
+}
+
+.today-card__hint {
+  margin: 24rpx 0;
+  color: #68635d;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.today-card__secondary {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24rpx;
+  margin-top: 18rpx;
+}
+
+.text-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #68635d;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
+
+.text-button::after {
+  display: none;
+}
+
+.text-button--link {
+  color: #5f7f6a;
+}

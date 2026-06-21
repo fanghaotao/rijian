@@ -1,0 +1,18 @@
+<view class="today-card paper-card">
+  <view class="today-card__eyebrow">{{view.subtitle || '今日小行动'}}</view>
+  <view class="today-card__title">{{view.title}}</view>
+
+  <view class="today-card__chips" wx:if="{{view.tags && view.tags.length}}">
+    <status-chip wx:for="{{view.tags}}" wx:key="*this" text="{{item}}" type="soft" />
+  </view>
+
+  <view class="today-card__hint">{{view.hint}}</view>
+
+  <action-button text="{{view.primaryText}}" variant="{{view.kind === 'pending_me' ? 'soft' : 'primary'}}" bind:actiontap="handlePrimary" />
+
+  <view class="today-card__secondary">
+    <button class="text-button" bindtap="handleSecondary">{{view.secondaryText}}</button>
+    <button wx:if="{{view.extraText}}" class="text-button text-button--link" bindtap="handleExtra">{{view.extraText}}</button>
+    <button wx:if="{{view.customText}}" class="text-button text-button--link" bindtap="handleCustom">{{view.customText}}</button>
+  </view>
+</view>

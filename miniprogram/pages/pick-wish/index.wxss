@@ -1,0 +1,21 @@
+.candidate-followup {
+  margin-top: 18rpx;
+}
+
+.empty-card {
+  padding: 32rpx;
+}
+
+.empty-card__title {
+  color: #2b2a28;
+  font-size: 34rpx;
+  font-weight: 600;
+  line-height: 50rpx;
+}
+
+.empty-card__text {
+  margin: 14rpx 0 26rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}

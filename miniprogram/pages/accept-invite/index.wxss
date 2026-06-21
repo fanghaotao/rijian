@@ -1,0 +1,31 @@
+.accept-card {
+  padding: 40rpx;
+}
+
+.accept-card__title {
+  color: #2b2a28;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 60rpx;
+}
+
+.accept-card__text {
+  margin: 20rpx 0 36rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 48rpx;
+}
+
+.accept-card__link {
+  margin: 28rpx 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.accept-card__link::after {
+  display: none;
+}

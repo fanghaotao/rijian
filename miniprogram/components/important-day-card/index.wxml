@@ -1,0 +1,6 @@
+<view class="important-day" bindtap="handleOpen">
+  <view class="important-day__label">重要日子</view>
+  <view class="important-day__title">{{day.title || '记录一个重要日子'}}</view>
+  <view class="important-day__meta">{{day.dateText ? day.dateText + ' · ' + day.hint : '纪念日、第一次见面、第一次旅行都可以。'}}</view>
+  <view class="important-day__arrow">›</view>
+</view>

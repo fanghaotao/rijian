@@ -1,0 +1,51 @@
+<view class="page-shell">
+  <view class="page-header">
+    <view class="page-title">我们</view>
+    <view class="page-subtitle">这个空间属于谁，我们留下了什么，边界也放在这里。</view>
+  </view>
+
+  <space-identity-card space="{{space}}" />
+
+  <view class="section">
+    <view class="section-heading">
+      <view class="section-title">纪念日</view>
+      <button class="section-heading__link" bindtap="handleOpenAnniversaries">查看纪念墙</button>
+    </view>
+    <anniversary-card wx:if="{{homeAnniversary}}" anniversary="{{homeAnniversary}}" bind:open="handleOpenAnniversary" />
+    <view wx:else class="section-empty section-empty--warm" bindtap="handleOpenAnniversaries">
+      <image class="section-empty__image" src="/assets/empty-important-day.png" mode="aspectFit" />
+      <view class="section-empty__content">
+        <view class="section-empty__title">留下第一个纪念日</view>
+        <view class="section-empty__text">让共同的时间有一面可以慢慢长大的纪念墙。</view>
+      </view>
+      <view class="section-empty__arrow">›</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">最近留下</view>
+    <timeline-record-card wx:if="{{recentRecord}}" record="{{recentRecord}}" bind:open="handleOpenRecord" />
+    <view wx:else class="section-empty section-empty--paper" bindtap="handleOpenRecord">
+      <image class="section-empty__image" src="/assets/empty-recent.png" mode="aspectFit" />
+      <view class="section-empty__content">
+        <view class="section-empty__title">还没有最近留下</view>
+        <view class="section-empty__text">完成一件今天的小事，这里就会多一点痕迹。</view>
+      </view>
+      <view class="section-empty__arrow">›</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">空间设置</view>
+    <view class="settings surface-card">
+      <setting-row
+        wx:for="{{settings}}"
+        wx:key="title"
+        title="{{item.title}}"
+        desc="{{item.desc}}"
+        danger="{{item.danger}}"
+        bind:select="handleSetting"
+      />
+    </view>
+  </view>
+</view>

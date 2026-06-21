@@ -1,0 +1,95 @@
+<view class="page-shell" wx:if="{{anniversary}}">
+  <page-nav title="纪念日" />
+
+  <view class="anniversary-hero">
+    <image
+      wx:if="{{anniversary.coverPreviewUrl}}"
+      class="anniversary-hero__cover"
+      src="{{anniversary.coverPreviewUrl}}"
+      mode="aspectFill"
+    />
+    <view class="anniversary-hero__wash"></view>
+    <view class="anniversary-hero__content">
+      <view class="anniversary-hero__chips">
+        <status-chip text="{{anniversary.categoryLabel}}" type="soft" />
+        <status-chip wx:if="{{anniversary.isFeatured}}" text="首页展示" type="seen" />
+      </view>
+      <view class="anniversary-hero__title">{{anniversary.title}}</view>
+      <view class="anniversary-hero__date">{{anniversary.dateText}} · {{anniversary.typeLabel}}</view>
+      <view class="anniversary-hero__numbers">
+        <view>
+          <view class="anniversary-hero__number">{{anniversary.elapsedText}}</view>
+          <view class="anniversary-hero__label">走到现在</view>
+        </view>
+        <view>
+          <view class="anniversary-hero__number">{{anniversary.countdownText}}</view>
+          <view class="anniversary-hero__label">距离下一次</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="anniversary-story paper-card">
+    <view class="detail-section__title">为什么值得记住</view>
+    <view class="anniversary-story__text">{{anniversary.story || '还没有写下故事。可以慢慢补上一句话，让未来的你们知道为什么记住这一天。'}}</view>
+    <view class="anniversary-story__meta">{{anniversary.createdByName || 'TA'}} 创建 · {{anniversary.createdDate}}</view>
+    <view wx:if="{{anniversary.reminderEnabled}}" class="anniversary-story__reminder">会在临近 7 天时出现在首页提醒你们</view>
+  </view>
+
+  <view class="detail-section">
+    <view class="detail-section__head">
+      <view>
+        <view class="detail-section__title">今年想怎么过</view>
+        <view class="detail-section__hint">先放进愿望池，临近时再一起决定。</view>
+      </view>
+      <button class="detail-section__link" bindtap="handlePlan">写个计划</button>
+    </view>
+    <view wx:if="{{plans.length}}" class="plan-list">
+      <view
+        wx:for="{{plans}}"
+        wx:key="id"
+        class="plan-item surface-card"
+        data-id="{{item.id}}"
+        bindtap="handleOpenPlan"
+      >
+        <view class="plan-item__year">{{item.anniversaryYear || '今年'}}</view>
+        <view class="plan-item__title">{{item.title}}</view>
+        <view class="plan-item__state">{{item.status === 'done' ? '已经实现' : '还在期待'}}</view>
+      </view>
+    </view>
+    <view wx:else class="detail-empty surface-card" bindtap="handlePlan">今年还没有计划，留一个轻轻的期待 ›</view>
+  </view>
+
+  <view class="detail-section">
+    <view class="detail-section__head">
+      <view>
+        <view class="detail-section__title">历年的这一天</view>
+        <view class="detail-section__hint">每一年都可以留下新的照片、心情和一句话。</view>
+      </view>
+      <button class="detail-section__link" bindtap="handleStartMemory">{{anniversary.isToday ? '今天记录' : '补记回忆'}}</button>
+    </view>
+    <view wx:if="{{anniversary.memories.length}}" class="memory-list">
+      <view
+        wx:for="{{anniversary.memories}}"
+        wx:key="id"
+        class="memory-item paper-card"
+        data-id="{{item.id}}"
+        bindtap="handleOpenMemory"
+      >
+        <view class="memory-item__year">{{item.displayYear}}</view>
+        <view class="memory-item__body">
+          <view class="memory-item__title">{{item.title}}</view>
+          <view class="memory-item__meta">{{item.date}} · {{item.media.length}} 张图片</view>
+        </view>
+        <view class="memory-item__arrow">›</view>
+      </view>
+    </view>
+    <view wx:else class="detail-empty surface-card" bindtap="handleStartMemory">还没有留下这一年的回忆，从一句话开始就好 ›</view>
+  </view>
+
+  <view class="detail-actions">
+    <action-button text="{{anniversary.isFeatured ? '取消首页展示' : '展示在首页'}}" variant="soft" bind:actiontap="handleFeatured" />
+    <action-button text="编辑纪念日" variant="plain" bind:actiontap="handleEdit" />
+    <button class="archive-link" bindtap="handleArchive">移出纪念墙</button>
+  </view>
+</view>

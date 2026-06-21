@@ -1,0 +1,83 @@
+page {
+  min-height: 100vh;
+  background: #faf8f4;
+  color: #2b2a28;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: 0;
+}
+
+.page-shell {
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: 32rpx 32rpx 120rpx;
+  padding-top: calc(env(safe-area-inset-top) + 16rpx);
+}
+
+.page-shell > .page-header:first-child {
+  padding-top: 72rpx;
+}
+
+.page-header {
+  margin-bottom: 28rpx;
+}
+
+.page-title {
+  margin: 0;
+  color: #2b2a28;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 54rpx;
+}
+
+.page-subtitle {
+  margin-top: 8rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}
+
+.section {
+  margin-top: 36rpx;
+}
+
+.section-title {
+  margin-bottom: 18rpx;
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 44rpx;
+}
+
+.surface-card {
+  box-sizing: border-box;
+  border: 2rpx solid #eee7de;
+  border-radius: 16rpx;
+  background: #fff;
+}
+
+.paper-card {
+  box-sizing: border-box;
+  border: 2rpx solid #e7dccf;
+  border-radius: 16rpx;
+  background: #fffdf8;
+  box-shadow: 0 8rpx 24rpx rgba(43, 42, 40, 0.05);
+}
+
+.note-card {
+  box-sizing: border-box;
+  border: 2rpx solid #f0d8c9;
+  border-radius: 16rpx;
+  background: #fff6ee;
+}
+
+.muted-text {
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.body-text {
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 42rpx;
+}

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "action-button": "../../components/action-button/index",
+    "page-nav": "../../components/page-nav/index"
+  }
+}

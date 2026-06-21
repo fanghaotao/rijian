@@ -1,0 +1,28 @@
+<view class="page-shell">
+  <page-nav title="抽一个愿望" />
+  <view class="page-header">
+    <view class="page-title">抽一个愿望</view>
+    <view class="page-subtitle">从你们放下的“下次吧”里，挑一个今天能做的。</view>
+  </view>
+
+  <wish-candidate-card
+    wx:if="{{candidate}}"
+    wish="{{candidate}}"
+    bind:dotoday="handleDoToday"
+    bind:change="handleChangeCandidate"
+  />
+  <view wx:if="{{candidate}}" class="candidate-followup">
+    <action-button
+      text="{{candidate.isWeeklyCandidate ? '已在本周候选' : '放到本周候选'}}"
+      variant="plain"
+      disabled="{{candidate.isWeeklyCandidate}}"
+      bind:actiontap="handleSetWeeklyCandidate"
+    />
+  </view>
+
+  <view wx:else class="empty-card note-card">
+    <view class="empty-card__title">愿望池还空着</view>
+    <view class="empty-card__text">先添加一个愿望，再回来抽一件。</view>
+    <action-button text="添加愿望" variant="primary" bind:actiontap="handleAddWish" />
+  </view>
+</view>

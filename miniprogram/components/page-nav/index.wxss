@@ -1,0 +1,35 @@
+.page-nav {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 64rpx;
+  margin-bottom: 18rpx;
+}
+
+.page-nav__back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  margin: 0 18rpx 0 0;
+  padding: 0;
+  border: 2rpx solid #eee7de;
+  border-radius: 28rpx;
+  background: #fffdf8;
+  color: #2b2a28;
+  font-size: 44rpx;
+  font-weight: 400;
+  line-height: 50rpx;
+}
+
+.page-nav__back::after {
+  display: none;
+}
+
+.page-nav__title {
+  color: #68635d;
+  font-size: 26rpx;
+  font-weight: 500;
+  line-height: 36rpx;
+}

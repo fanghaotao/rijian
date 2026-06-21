@@ -1,0 +1,37 @@
+.setting-row {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+  min-height: 120rpx;
+  border-bottom: 2rpx solid #eee7de;
+}
+
+.setting-row:last-child {
+  border-bottom: 0;
+}
+
+.setting-row__main {
+  flex: 1;
+}
+
+.setting-row__title {
+  color: #2b2a28;
+  font-size: 30rpx;
+  line-height: 44rpx;
+}
+
+.setting-row__desc {
+  margin-top: 6rpx;
+  color: #9a9288;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.setting-row__arrow {
+  color: #c9bfb4;
+  font-size: 40rpx;
+}
+
+.setting-row--danger .setting-row__title {
+  color: #c65f59;
+}

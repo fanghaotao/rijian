@@ -1,0 +1,88 @@
+<view class="page-shell" wx:if="{{wish}}">
+  <page-nav title="愿望详情" />
+  <view class="page-header">
+    <view class="page-title">愿望详情</view>
+    <view class="page-subtitle">愿望不是收藏，合适的时候可以推进到今天。</view>
+  </view>
+
+  <view class="wish-detail paper-card">
+    <view class="wish-detail__top">
+      <status-chip text="{{wish.category}}" type="seen" />
+      <status-chip wx:if="{{wish.isWeeklyCandidate}}" text="本周候选" type="seen" />
+      <status-chip text="{{wish.status === 'done' ? '已完成' : wish.status === 'paused' ? '已搁置' : wish.status === 'picked_today' ? '今日行动' : '愿望池'}}" type="source" />
+    </view>
+    <view class="wish-detail__title">{{wish.title}}</view>
+    <view class="wish-detail__desc">{{wish.description}}</view>
+    <view class="wish-detail__meta">{{wish.createdByName || 'TA'}} 添加</view>
+    <view wx:if="{{isDone}}" class="wish-detail__state">这个愿望已经一起完成了。</view>
+    <view class="wish-detail__actions">
+      <action-button wx:if="{{canDoToday}}" text="今天就做" variant="secondary" bind:actiontap="handleDoToday" />
+      <action-button wx:if="{{canInteract}}" text="{{wish.isWeeklyCandidate ? '从本周候选移下' : '设为本周候选'}}" variant="soft" bind:actiontap="handleToggleCandidate" />
+      <action-button wx:if="{{!isDone}}" text="合适的时候再做" variant="plain" bind:actiontap="handleLater" />
+      <action-button wx:if="{{!isDone && !isPaused}}" text="暂时搁置" variant="plain" bind:actiontap="handlePause" />
+      <action-button wx:if="{{!isDone && !isPickedToday}}" text="已经完成" variant="soft" bind:actiontap="handleDone" />
+      <action-button wx:if="{{isPaused}}" text="重新放回愿望池" variant="secondary" bind:actiontap="handleReactivate" />
+    </view>
+  </view>
+
+  <view wx:if="{{relatedRecord}}" class="wish-memory note-card" bindtap="handleOpenRelatedRecord">
+    <view class="wish-memory__eyebrow">已经留在时间线</view>
+    <view class="wish-memory__title">这个愿望已经变成你们的一天</view>
+    <view class="wish-memory__meta">{{relatedRecord.date}} · {{relatedRecord.completionType === 'manual_wish' ? '手动记为完成' : '从今日小行动完成'}}</view>
+    <view class="wish-memory__link">看看这段回忆 ›</view>
+  </view>
+
+  <view wx:if="{{wish.anniversaryId}}" class="wish-memory wish-memory--anniversary note-card" bindtap="handleOpenAnniversary">
+    <view class="wish-memory__eyebrow">{{wish.anniversaryYear || '今年'}}的纪念计划</view>
+    <view class="wish-memory__title">这个愿望属于一个纪念日</view>
+    <view class="wish-memory__meta">可以回到纪念日查看历年计划和共同回忆。</view>
+    <view class="wish-memory__link">回到纪念日 ›</view>
+  </view>
+  <view class="wish-section surface-card">
+    <view class="wish-section__title">轻回应</view>
+    <view class="wish-section__hint">不用展开聊天，留一个意向就够了。</view>
+    <view wx:if="{{wish.reactions.length}}" class="reaction-history">
+      <view class="reaction-history__item" wx:for="{{wish.reactions}}" wx:key="id">
+        <view class="reaction-history__text">{{item.text}}</view>
+        <view class="reaction-history__name">{{item.createdByName || 'TA'}}</view>
+      </view>
+    </view>
+    <view wx:if="{{canInteract}}" class="reaction-options">
+      <button class="reaction-option" data-reaction="我也想去" bindtap="handleReaction">我也想去</button>
+      <button class="reaction-option" data-reaction="这个不错" bindtap="handleReaction">这个不错</button>
+      <button class="reaction-option" data-reaction="周末看看" bindtap="handleReaction">周末看看</button>
+      <button class="reaction-option" data-reaction="先放着" bindtap="handleReaction">先放着</button>
+    </view>
+  </view>
+
+  <view class="wish-section surface-card">
+    <view class="wish-section__title">补充信息</view>
+    <view class="wish-section__hint">地点、时间和原因可以以后慢慢补，不必一次写完整。</view>
+    <view wx:if="{{wish.supplements.length}}" class="supplement-list">
+      <view class="supplement-item" wx:for="{{wish.supplements}}" wx:key="id">
+        <view class="supplement-item__top">
+          <view class="supplement-item__kind">{{item.kindLabel}}</view>
+          <view class="supplement-item__name">{{item.createdByName || 'TA'}} 补充</view>
+        </view>
+        <view class="supplement-item__value">{{item.value}}</view>
+      </view>
+    </view>
+    <view wx:if="{{canInteract}}" class="supplement-form">
+      <view class="supplement-kinds">
+        <button class="supplement-kind {{supplementKind === 'reason' ? 'supplement-kind--active' : ''}}" data-kind="reason" bindtap="handleSupplementKind">为什么想做</button>
+        <button class="supplement-kind {{supplementKind === 'place' ? 'supplement-kind--active' : ''}}" data-kind="place" bindtap="handleSupplementKind">地点</button>
+        <button class="supplement-kind {{supplementKind === 'timing' ? 'supplement-kind--active' : ''}}" data-kind="timing" bindtap="handleSupplementKind">适合时间</button>
+        <button class="supplement-kind {{supplementKind === 'budget' ? 'supplement-kind--active' : ''}}" data-kind="budget" bindtap="handleSupplementKind">预算</button>
+        <button class="supplement-kind {{supplementKind === 'note' ? 'supplement-kind--active' : ''}}" data-kind="note" bindtap="handleSupplementKind">备注</button>
+      </view>
+      <textarea
+        class="supplement-input"
+        maxlength="80"
+        placeholder="一句话就好，例如：周六下午、需要提前预约"
+        value="{{supplementValue}}"
+        bindinput="handleSupplementInput"
+      />
+      <action-button text="留下补充" variant="secondary" bind:actiontap="handleAddSupplement" />
+    </view>
+  </view>
+</view>

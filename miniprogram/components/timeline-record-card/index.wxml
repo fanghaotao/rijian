@@ -1,0 +1,10 @@
+<view class="timeline-card paper-card" bindtap="handleTap">
+  <view class="timeline-card__top">
+    <status-chip text="{{record.source}}" type="source" />
+    <status-chip text="{{record.status === 'responded' ? '已回应' : record.status === 'completed_together' ? '已共同完成' : record.status === 'archived' ? '已归档' : record.status === 'pending_partner' ? '待对方回应' : '待补上'}}" type="{{record.status === 'pending_me' || record.status === 'pending_partner' ? 'pending' : 'seen'}}" />
+  </view>
+  <view class="timeline-card__title">{{record.title}}</view>
+  <view class="timeline-card__traces">
+    <view wx:for="{{record.traces}}" wx:key="userId" class="timeline-card__trace">{{item.text}}</view>
+  </view>
+</view>

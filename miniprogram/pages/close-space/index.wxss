@@ -1,0 +1,34 @@
+.close-card {
+  padding: 40rpx;
+}
+
+.close-card__title {
+  color: #2b2a28;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 54rpx;
+}
+
+.close-card__item {
+  margin-top: 20rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 48rpx;
+}
+
+.confirm-row {
+  margin-top: 32rpx;
+}
+
+.confirm-row__label {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.close-action {
+  margin-top: 40rpx;
+}

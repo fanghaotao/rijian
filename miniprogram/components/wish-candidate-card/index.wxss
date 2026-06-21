@@ -1,0 +1,49 @@
+.wish-candidate {
+  box-sizing: border-box;
+  padding: 40rpx;
+  border: 2rpx solid #dcead8;
+  border-radius: 16rpx;
+  background: #f3f8ef;
+}
+
+.wish-candidate__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+
+.wish-candidate__meta {
+  color: #7a6a54;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.wish-candidate__title {
+  margin-top: 28rpx;
+  color: #2b2a28;
+  font-size: 36rpx;
+  font-weight: 600;
+  line-height: 54rpx;
+}
+
+.wish-candidate__desc {
+  margin: 16rpx 0 32rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.wish-candidate__link {
+  margin: 24rpx 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5f7f6a;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.wish-candidate__link::after {
+  display: none;
+}

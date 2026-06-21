@@ -1,0 +1,17 @@
+{
+  "appid": "wx128ae439d082d60a",
+  "cloudfunctionRoot": "cloudfunctions/",
+  "compileType": "miniprogram",
+  "libVersion": "latest",
+  "miniprogramRoot": "miniprogram/",
+  "projectname": "couple-space-mvp",
+  "setting": {
+    "coverView": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "urlCheck": false,
+    "minifyWXML": true
+  },
+  "cloudfunctionTemplateRoot": "cloudfunctionTemplate/"
+}

@@ -1,0 +1,8 @@
+{
+  "usingComponents": {
+    "anniversary-card": "../../components/anniversary-card/index",
+    "setting-row": "../../components/setting-row/index",
+    "space-identity-card": "../../components/space-identity-card/index",
+    "timeline-record-card": "../../components/timeline-record-card/index"
+  }
+}

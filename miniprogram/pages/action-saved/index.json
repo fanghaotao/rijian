@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "action-button": "../../components/action-button/index",
+    "page-nav": "../../components/page-nav/index",
+    "timeline-record-card": "../../components/timeline-record-card/index"
+  }
+}

@@ -1,0 +1,1 @@
+<view class="status-chip status-chip--{{type}}">{{text}}</view>

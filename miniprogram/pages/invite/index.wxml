@@ -1,0 +1,19 @@
+<view class="page-shell">
+  <page-nav title="邀请" fallback="welcome" />
+  <view class="page-header">
+    <view class="page-title">邀请 TA 进入</view>
+    <view class="page-subtitle">邀请发出后，空间会等 TA 确认再打开。</view>
+  </view>
+
+  <view class="invite-card paper-card">
+    <view class="invite-card__label">小空间邀请</view>
+    <view class="invite-card__names">{{myName}} 和 {{partnerName}}</view>
+    <status-chip text="{{mode}}" type="soft" />
+    <view class="invite-card__text">这里会一起记录今日小行动、愿望和那些被留下的小事。</view>
+  </view>
+
+  <button class="share-button" open-type="share" disabled="{{!code}}">分享给 TA</button>
+  <view class="invite-action">
+    <action-button text="我已发给 TA" variant="primary" disabled="{{!spaceId}}" bind:actiontap="handleSent" />
+  </view>
+</view>

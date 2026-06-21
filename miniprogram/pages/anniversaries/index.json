@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "anniversary-card": "../../components/anniversary-card/index",
+    "page-nav": "../../components/page-nav/index"
+  }
+}

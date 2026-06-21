@@ -1,0 +1,45 @@
+.welcome {
+  display: flex;
+  align-items: center;
+}
+
+.welcome__paper {
+  width: 100%;
+  padding: 48rpx 40rpx;
+}
+
+.welcome__label {
+  color: #9a9288;
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 36rpx;
+}
+
+.welcome__title {
+  margin-top: 20rpx;
+  color: #2b2a28;
+  font-size: 48rpx;
+  font-weight: 600;
+  line-height: 68rpx;
+}
+
+.welcome__text {
+  margin: 28rpx 0 40rpx;
+  color: #68635d;
+  font-size: 30rpx;
+  line-height: 50rpx;
+}
+
+.welcome__link {
+  margin: 28rpx 0 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #5f7f6a;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.welcome__link::after {
+  display: none;
+}

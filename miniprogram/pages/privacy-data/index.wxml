@@ -1,0 +1,25 @@
+<view class="page-shell">
+  <page-nav title="隐私与数据" />
+  <view class="page-header">
+    <view class="page-title">隐私与数据</view>
+    <view class="page-subtitle">这里讲清楚谁可见、谁可改、谁可删，以及关闭后会怎样。</view>
+  </view>
+
+  <view class="privacy-list surface-card">
+    <setting-row
+      wx:for="{{rules}}"
+      wx:key="title"
+      title="{{item.title}}"
+      desc="{{item.desc}}"
+    />
+  </view>
+
+  <view class="privacy-note note-card">
+    <view class="privacy-note__title">先把边界说清楚</view>
+    <view class="privacy-note__text">温暖不等于模糊。共同内容需要尊重双方，敏感操作会有二次确认。</view>
+  </view>
+
+  <view class="privacy-action">
+    <action-button text="关闭这个小空间" variant="plain" bind:actiontap="handleClose" />
+  </view>
+</view>

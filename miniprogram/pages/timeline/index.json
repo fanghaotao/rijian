@@ -1,0 +1,7 @@
+{
+  "usingComponents": {
+    "action-button": "../../components/action-button/index",
+    "pending-response-card": "../../components/pending-response-card/index",
+    "timeline-record-card": "../../components/timeline-record-card/index"
+  }
+}

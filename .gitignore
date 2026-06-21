@@ -1,0 +1,13 @@
+# Local preview, upload, and deployment artifacts
+/_tmp-*
+
+# Installed dependencies
+**/node_modules/
+
+# WeChat DevTools local settings
+/miniprogram/project.private.config.json
+
+# Common local files
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,6 @@
+{
+  "usingComponents": {
+    "action-button": "../../components/action-button/index",
+    "wish-row": "../../components/wish-row/index"
+  }
+}

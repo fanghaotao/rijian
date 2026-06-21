@@ -1,0 +1,9 @@
+<view class="page-shell success">
+  <view class="success-card paper-card">
+    <view class="success-card__label">小空间已打开</view>
+    <view class="success-card__title">从今天开始，轻轻留下一点点</view>
+    <view class="success-card__text">可以先接一个今日小行动，也可以把一个“下次吧”放进愿望池。</view>
+    <action-button text="去今天" variant="primary" bind:actiontap="handleToday" />
+    <button class="success-card__link" bindtap="handleWishes">先添加一个愿望</button>
+  </view>
+</view>

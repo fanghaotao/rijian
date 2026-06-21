@@ -1,0 +1,45 @@
+.action-button {
+  box-sizing: border-box;
+  min-width: 168rpx;
+  height: 84rpx;
+  margin: 0;
+  padding: 0 28rpx;
+  border: 0;
+  border-radius: 16rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 84rpx;
+}
+
+.action-button::after {
+  display: none;
+}
+
+.action-button--block {
+  width: 100%;
+}
+
+.action-button--primary {
+  background: #e76f61;
+  color: #fff;
+}
+
+.action-button--secondary {
+  background: #6f8f74;
+  color: #fff;
+}
+
+.action-button--soft {
+  background: #fbe3dc;
+  color: #c65f59;
+}
+
+.action-button--plain {
+  border: 2rpx solid #eee7de;
+  background: #fff;
+  color: #2b2a28;
+}
+
+.action-button[disabled] {
+  opacity: 0.52;
+}

@@ -1,0 +1,56 @@
+<view class="page-shell">
+  <view class="page-header">
+    <view class="page-title">愿望池</view>
+    <view class="page-subtitle">把想一起做的事先放在这里，在合适的时候抽一件。</view>
+  </view>
+
+  <block wx:if="{{!empty}}">
+    <view class="weekly-section note-card">
+      <view class="weekly-section__header">
+        <view>
+          <view class="weekly-section__title">本周候选</view>
+          <view class="weekly-section__hint">这周可以先看看这几个，不等于一定要完成。</view>
+        </view>
+        <button class="weekly-section__pick" bindtap="handlePickWish">挑一个</button>
+      </view>
+      <view wx:if="{{weeklyCandidates.length}}" class="weekly-list">
+        <view
+          class="weekly-item"
+          wx:for="{{weeklyCandidates}}"
+          wx:key="id"
+          data-id="{{item.id}}"
+          bindtap="handleSelectWish"
+        >
+          <view class="weekly-item__main">
+            <view class="weekly-item__title">{{item.title}}</view>
+            <view class="weekly-item__meta">{{item.category}} · {{item.createdByName || 'TA'}} 添加</view>
+          </view>
+          <button class="weekly-item__action" data-id="{{item.id}}" catchtap="handleDoToday">今天就做</button>
+        </view>
+      </view>
+      <view wx:else class="weekly-empty">
+        <view class="weekly-empty__title">这周还没有候选</view>
+        <view class="weekly-empty__text">可以从愿望池里挑一个，先放到这周看看。</view>
+      </view>
+    </view>
+
+    <view class="wish-actions">
+      <action-button text="添加愿望" variant="plain" block="{{false}}" bind:actiontap="handleAddWish" />
+      <action-button text="抽一个" variant="secondary" block="{{false}}" bind:actiontap="handlePickWish" />
+    </view>
+
+    <view class="section">
+      <view class="section-title">想一起做的事</view>
+      <view class="wish-list surface-card">
+        <wish-row wx:for="{{wishes}}" wx:key="id" wish="{{item}}" bind:select="handleSelectWish" />
+      </view>
+    </view>
+  </block>
+
+  <view wx:else class="empty-card note-card">
+    <image class="empty-card__image" src="/assets/empty-wishes.png" mode="aspectFit" />
+    <view class="empty-card__title">还没有愿望也没关系</view>
+    <view class="empty-card__text">可以先放一个“下次吧”。</view>
+    <action-button text="添加第一个愿望" variant="primary" bind:actiontap="handleAddWish" />
+  </view>
+</view>

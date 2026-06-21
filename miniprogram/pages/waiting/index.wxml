@@ -1,0 +1,9 @@
+<view class="page-shell waiting">
+  <page-nav title="等待确认" fallback="welcome" />
+  <view class="waiting-card note-card">
+    <view class="waiting-card__title">邀请已经发出</view>
+    <view class="waiting-card__text">小空间还没有正式打开。等 TA 接受后，你们再一起进入今天。</view>
+    <action-button text="TA 已接受，继续" variant="primary" loading="{{checking}}" disabled="{{checking}}" bind:actiontap="handleDone" />
+    <button class="waiting-card__link" bindtap="handleBack">回去看看邀请</button>
+  </view>
+</view>

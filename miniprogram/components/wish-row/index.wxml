@@ -1,0 +1,13 @@
+<view class="wish-row" bindtap="handleTap">
+  <view class="wish-row__icon">{{wish.iconText || '愿'}}</view>
+  <view class="wish-row__main">
+    <view class="wish-row__title">{{wish.title}}</view>
+    <view class="wish-row__meta">{{wish.category}} · {{wish.createdByName || 'TA'}} 添加</view>
+  </view>
+  <status-chip wx:if="{{wish.isWeeklyCandidate}}" text="本周候选" type="seen" />
+  <status-chip wx:if="{{wish.status === 'picked_today'}}" text="今日行动" type="pending" />
+  <status-chip wx:if="{{wish.status === 'continued'}}" text="待续" type="source" />
+  <status-chip wx:if="{{wish.status === 'paused'}}" text="已搁置" type="source" />
+  <status-chip wx:if="{{wish.status === 'done'}}" text="已完成" type="seen" />
+  <view class="wish-row__arrow">›</view>
+</view>

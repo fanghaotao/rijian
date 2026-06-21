@@ -1,0 +1,29 @@
+.space-card {
+  padding: 40rpx;
+}
+
+.space-card__names {
+  color: #2b2a28;
+  font-size: 40rpx;
+  font-weight: 600;
+  line-height: 60rpx;
+}
+
+.space-card__date,
+.space-card__note {
+  margin-top: 16rpx;
+  color: #68635d;
+  font-size: 28rpx;
+  line-height: 44rpx;
+}
+
+.space-card__mode {
+  display: inline-flex;
+  margin-top: 28rpx;
+  padding: 8rpx 20rpx;
+  border-radius: 999rpx;
+  background: #eef6fa;
+  color: #5e7f95;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}

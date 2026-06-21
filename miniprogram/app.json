@@ -1,0 +1,60 @@
+{
+  "pages": [
+    "pages/welcome/index",
+    "pages/create-space/index",
+    "pages/invite/index",
+    "pages/waiting/index",
+    "pages/accept-invite/index",
+    "pages/bind-success/index",
+    "pages/today/index",
+    "pages/action-detail/index",
+    "pages/action-complete/index",
+    "pages/action-saved/index",
+    "pages/respond/index",
+    "pages/custom-action/index",
+    "pages/wishes/index",
+    "pages/add-wish/index",
+    "pages/wish-detail/index",
+    "pages/pick-wish/index",
+    "pages/timeline/index",
+    "pages/timeline-detail/index",
+    "pages/us/index",
+    "pages/anniversaries/index",
+    "pages/anniversary-detail/index",
+    "pages/important-day-edit/index",
+    "pages/reminder-settings/index",
+    "pages/privacy-data/index",
+    "pages/close-space/index",
+    "pages/removed-space/index"
+  ],
+  "window": {
+    "navigationStyle": "custom",
+    "backgroundColor": "#FAF8F4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9A9288",
+    "selectedColor": "#E76F61",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/today/index",
+        "text": "今天"
+      },
+      {
+        "pagePath": "pages/wishes/index",
+        "text": "愿望池"
+      },
+      {
+        "pagePath": "pages/timeline/index",
+        "text": "时间线"
+      },
+      {
+        "pagePath": "pages/us/index",
+        "text": "我们"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json"
+}

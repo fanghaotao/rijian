@@ -1,0 +1,4 @@
+<view class="page-nav">
+  <button class="page-nav__back" aria-label="返回" bindtap="handleBack">‹</button>
+  <view class="page-nav__title">{{title}}</view>
+</view>

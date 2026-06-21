@@ -1,0 +1,40 @@
+.important-day {
+  position: relative;
+  box-sizing: border-box;
+  padding: 32rpx;
+  border: 2rpx solid #f0d8c9;
+  border-radius: 16rpx;
+  background: #fff3ea;
+}
+
+.important-day__arrow {
+  position: absolute;
+  top: 50%;
+  right: 28rpx;
+  color: #b88745;
+  font-size: 40rpx;
+  line-height: 40rpx;
+  transform: translateY(-50%);
+}
+
+.important-day__label {
+  color: #b88745;
+  font-size: 24rpx;
+  font-weight: 500;
+  line-height: 36rpx;
+}
+
+.important-day__title {
+  margin-top: 12rpx;
+  color: #2b2a28;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 48rpx;
+}
+
+.important-day__meta {
+  margin-top: 8rpx;
+  color: #68635d;
+  font-size: 26rpx;
+  line-height: 40rpx;
+}
